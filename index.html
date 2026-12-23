@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>명지전문대학 뷰티매니지먼트과 브랜드 박람회</title>
 <meta name="claude:search" content="대학 뷰티 학과 학생들이 직접 만든 가상 화장품 브랜드를 개인 부스로 전시하는 온라인 박람회 페이지입니다. 전시장 평면도와 부스 카드에서 브랜드를 고르면 로고, 콘셉트, 핵심 성분, 전성분, 기능성 여부, 표시사항, 교육용 가상 바코드, 패키지 디자인, 가격, 타깃 고객을 볼 수 있습니다. 콘크리트 회색과 선명한 주홍색의 도시적인 전시장 디자인이며, 허용된 참가자만 자기 부스를 고칠 수 있습니다.">
-<meta name="description" content="명지전문대학 뷰티매니지먼트과 학생들이 만든 교육용 가상 화장품 브랜드 박람회">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -150,7 +149,7 @@ dialog::backdrop{background:rgba(10,10,10,.6)}
 <body>
 <header class="top"><div class="wrap">
   <div class="mark"><i aria-hidden="true"></i>MJC 뷰티매니지먼트과 브랜드 박람회</div>
-  <div class="who"><a class="btn sm solid" style="display:inline-flex;align-items:center;text-decoration:none" href="https://claude.ai/artifact/MpZnPCLU4SEGTvxVkKCEnb" target="_blank" rel="noopener">참가자 작성 공간</a><span class="pill" id="role" hidden>관람 모드</span><button class="btn sm" id="gradeBtn" hidden>제출 현황·채점</button><button class="btn sm acc" id="addBtn" hidden>부스 추가</button><button class="btn sm solid" id="myBtn" hidden>내 부스 만들기</button></div>
+  <div class="who"><a class="btn sm solid" style="display:inline-flex;align-items:center;text-decoration:none" href="https://claude.ai/artifact/MpZnPCLU4SEGTvxVkKCEnb" target="_blank" rel="noopener">참가자 작성 공간</a><span class="pill" id="role" hidden>관람 모드</span><button class="btn sm" id="consBtn" hidden>개인정보 동의서</button><button class="btn sm" id="gradeBtn" hidden>교수자 모드</button><button class="btn sm acc" id="addBtn" hidden>부스 추가</button><button class="btn sm solid" id="myBtn" hidden>내 부스 만들기</button></div>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -234,7 +233,7 @@ function render(){
     <div class="vis" style="background:${esc(safeColor(b.color))}">${pk?`<img src="${esc(pk)}" alt="${esc(b.product)} 패키지">`:`<span style="color:#fff;font-weight:900;font-size:22px;padding:16px;text-align:center">${esc(b.brand||"브랜드")}</span>`}<span class="no">${no(i)}</span>${b.example?'<span class="ex">예시</span>':""}</div>
     <div class="tx"><div class="br">${lg?`<img src="${esc(lg)}" alt="">`:""}<b>${esc(b.brand||"이름 없는 브랜드")}</b></div>
     <span class="pd">${esc(b.product||"")}${b.typeDetail?" · "+esc(b.typeDetail):""}</span>
-    <div class="chips"><span class="chip">${CATS[catOf(b)]}</span><span class="chip ${k==="functional"?"f":k==="custom"?"c":""}">${KIND[k]}${k==="functional"&&b.funcType?" · "+esc(b.funcType):""}</span><span class="chip">${esc(won(b.price))}</span>${b.pamphletAt?'<span class="chip p">팜플렛 제출</span>':""}</div></div></button>`}).join(""):`<div class="empty">${all.length?"조건에 맞는 부스가 없습니다.":"아직 등록된 부스가 없습니다."}</div>`;
+    <div class="chips"><span class="chip">${CATS[catOf(b)]}</span><span class="chip ${k==="functional"?"f":k==="custom"?"c":""}">${KIND[k]}${k==="functional"&&b.funcType?" · "+esc(b.funcType):""}</span><span class="chip">${esc(won(b.price))}</span>${b.pamphletAt&&me.owner?'<span class="chip p">팜플렛 제출</span>':""}</div></div></button>`}).join(""):`<div class="empty">${all.length?"조건에 맞는 부스가 없습니다.":"아직 등록된 부스가 없습니다."}</div>`;
 }
 function safeColor(c){return /^#[0-9a-fA-F]{6}$/.test(c||"")?c:"#3a3a3d"}
 function drawPlan(all){
@@ -265,7 +264,7 @@ function openBooth(id){
   const isC=k==="custom";
   $("#dBody").innerHTML=`<div class="band" style="background:${esc(safeColor(b.color))}">
     <div class="logo">${lg?`<img src="${esc(lg)}" alt="${esc(b.brand)} 로고">`:`<b style="color:#111">${esc((b.brand||"?").slice(0,2))}</b>`}</div>
-    <div><h3>${esc(b.brand||"이름 없는 브랜드")}</h3><p>${esc(b.concept||"")}</p><div class="stu">${b.example?"예시 부스 · ":""}${esc(b.student||"")}</div></div></div>
+    <div><h3>${esc(b.brand||"이름 없는 브랜드")}</h3><p>${esc(b.concept||"")}</p><div class="stu">${b.example?"예시 부스 · "+esc(b.student||""):(b.pubName?"참가자 "+esc(b.pubName):"참가자 부스")}</div></div></div>
   <div class="dbody"><div>
     <div class="pkg">${pk?`<img src="${esc(pk)}" alt="${esc(b.product)} 패키지 디자인">`:'<span class="note">패키지 이미지 준비 중</span>'}</div>
     <div class="price"><span>${esc(b.product||"")}${b.volume?" · "+esc(b.volume):""}</span><b>${esc(won(b.price))}</b></div>
@@ -292,7 +291,7 @@ function openBooth(id){
   if($("#pamB"))$("#pamB").onclick=()=>submitPam(b.id);
   if(/^[A-Za-z0-9-]+$/.test(b.id))history.replaceState(null,"","#booth-"+b.id);
 }
-dlg.addEventListener("close",()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search)});
+dlg.addEventListener("close",()=>{if(location.hash&&location.hash!=="#teacher")history.replaceState(null,"",location.pathname+location.search)});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 
 /* ---------- editor ---------- */
@@ -307,7 +306,7 @@ function openEditor(id){
   const f=(k,l,ph="",hint="")=>`<label>${l}${hint?` <small>${hint}</small>`:""}<input type="text" id="e_${k}" value="${esc(draft[k]??"")}" placeholder="${esc(ph)}"></label>`;
   const ta=(k,l,hint="")=>`<label>${l}${hint?` <small>${hint}</small>`:""}<textarea id="e_${k}">${esc(draft[k]??"")}</textarea></label>`;
   $("#dBody").innerHTML=`<div class="ed">
-   <fieldset><legend>브랜드</legend><div class="f2">${f("brand","브랜드명","예: SOFT CONCRETE")}${f("student","참가자 표시","예: 뷰티매니지먼트과 1학년 홍길동","공개됩니다")}</div>
+   <fieldset><legend>브랜드</legend><div class="f2">${f("brand","브랜드명","예: SOFT CONCRETE")}</div>
     ${ta("concept","브랜드 콘셉트","한두 문장")}
     <div class="f2"><label>브랜드 대표 색 <input type="color" id="e_color" value="${esc(safeColor(draft.color))}" style="height:44px;width:100%"></label></div>
     <div class="f2">${imgField("logo","로고 이미지")}${imgField("package","패키지 디자인 이미지")}</div></fieldset>
@@ -355,9 +354,9 @@ function checkDraft(){
 function shrink(file,max){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(url);let s=Math.min(1,max/Math.max(im.width,im.height)),out="";for(let t=0;t<6;t++){const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext("2d");if(max<=512){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/webp",.82);if(!out.startsWith("data:image/webp"))out=c.toDataURL("image/jpeg",.82);if(out.length<200000)break;s*=.75}res(out)};im.onerror=()=>{URL.revokeObjectURL(url);rej()};im.src=url})}
 let saving=false;
 async function save(){
-  if(saving||!db)return;readEd();saving=true;$("#svB").disabled=true;$("#emsg").textContent="저장하는 중…";
+  if(saving||!db)return;if(!me.owner&&!(await hasConsent())){$("#emsg").textContent="먼저 개인정보 동의서를 제출해야 부스를 저장할 수 있어요.";return}readEd();saving=true;$("#svB").disabled=true;$("#emsg").textContent="저장하는 중…";
   const d=draft,id=d.id;const now=Date.now();
-  const body={cat:CATS[d.cat]?d.cat:catFrom(d.type),student:d.student,brand:d.brand,concept:d.concept,color:safeColor(d.color),product:d.product,type:d.type,typeDetail:d.typeDetail,kind:d.kind,funcType:d.kind==="functional"?d.funcType:"",claim:d.kind==="functional"?d.claim:"",keys:d.keys.filter(k=>k.n.trim()).map(k=>({n:k.n,p:k.p||"",w:k.w||""})),inci:d.inci,volume:d.volume,expiry:d.expiry,mfg:d.mfg,lot:d.lot,seller:d.seller,cautions:d.cautions,barcode:String(d.barcode||"").replace(/\D/g,"").slice(0,12),price:d.price,target:d.target,example:!!d.example,note:d.note||"",createdAt:d.createdAt||now,updatedAt:now};if(d.pamphletAt)body.pamphletAt=d.pamphletAt;
+  const body={cat:CATS[d.cat]?d.cat:catFrom(d.type),student:d.example?d.student:"",pubName:(!me.owner&&myConsent&&myConsent.required&&myConsent.name_public)?String(myConsent.name||"").slice(0,40):(me.owner?(d.pubName||""):""),brand:d.brand,concept:d.concept,color:safeColor(d.color),product:d.product,type:d.type,typeDetail:d.typeDetail,kind:d.kind,funcType:d.kind==="functional"?d.funcType:"",claim:d.kind==="functional"?d.claim:"",keys:d.keys.filter(k=>k.n.trim()).map(k=>({n:k.n,p:k.p||"",w:k.w||""})),inci:d.inci,volume:d.volume,expiry:d.expiry,mfg:d.mfg,lot:d.lot,seller:d.seller,cautions:d.cautions,barcode:String(d.barcode||"").replace(/\D/g,"").slice(0,12),price:d.price,target:d.target,example:!!d.example,note:d.note||"",createdAt:d.createdAt||now,updatedAt:now};if(d.pamphletAt)body.pamphletAt=d.pamphletAt;
   try{
     for(const k of Object.keys(newImg)){await db.doc(`booths/${id}/media/${k}`).set({src:newImg[k]})}
     await db.doc("booths/"+id).set(body);
@@ -378,7 +377,7 @@ function pamBlock(b){
   const p=media[b.id]?.pamphlet,files=(p&&Array.isArray(p.files))?p.files.filter(f=>f&&/^[A-Za-z0-9_-]{8,64}$/.test(f.id||"")):[];
   const can=canEdit(b)&&!!assets;
   let h=`<div class="sub"><h4>박람회 팜플렛</h4>`;
-  h+=files.length?`<p class="note" style="margin:0">제출 ${esc(kst(p.submittedAt))} · ${files.length}장 · 누르면 크게 열려요</p><div class="pam">${files.map((f,i)=>`<a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener"><img src="/_blob/${esc(f.id)}" alt="${esc((b.brand||"")+" 팜플렛 "+(i+1)+"쪽")}" loading="lazy"></a>`).join("")}</div>`:`<p class="note" style="margin:0">${b.pamphletAt?"제출된 팜플렛을 불러오지 못했어요. Claude에 로그인하면 볼 수 있어요.":"아직 제출된 팜플렛이 없어요."}</p>`;
+  h+=files.length?`<p class="note" style="margin:0">${canEdit(b)?"제출 "+esc(kst(p.submittedAt))+" · ":""}${files.length}장 · 누르면 크게 열려요</p><div class="pam">${files.map((f,i)=>`<a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener"><img src="/_blob/${esc(f.id)}" alt="${esc((b.brand||"")+" 팜플렛 "+(i+1)+"쪽")}" loading="lazy"></a>`).join("")}</div>`:`<p class="note" style="margin:0">${b.pamphletAt?"제출된 팜플렛을 불러오지 못했어요. Claude에 로그인하면 볼 수 있어요.":"아직 제출된 팜플렛이 없어요."}</p>`;
   if(can)h+=`<div class="upl"><label for="pamF" style="font-weight:700">${files.length?"다시 제출(이전 파일은 바뀝니다)":"팜플렛 제출"}</label><input type="file" id="pamF" multiple accept="image/png,image/jpeg,image/webp"><button class="btn sm acc" id="pamB" type="button">제출</button><span class="note" id="pamM" style="margin:0">JPG·PNG 이미지, 최대 10장. 여러 쪽이면 한 번에 모두 고르세요.</span></div>`;
   else if(canEdit(b))h+=`<p class="note">이 화면에서는 파일을 올릴 수 없어요. 교수님께 편집자 권한을 확인해 주세요.</p>`;
   return h+"</div>";
@@ -404,24 +403,69 @@ async function submitPam(id){
   pamBusy=false;
 }
 
+
+/* ---------- 개인정보 동의서 ---------- */
+const CONSENT_VER="2027-1";
+let myConsent;
+async function hasConsent(){if(!db||!me.id)return false;if(myConsent!==undefined)return !!(myConsent&&myConsent.required);try{const s=await db.doc("consent/"+me.id).get();myConsent=s.exists?s.data():null}catch{myConsent=null}return !!(myConsent&&myConsent.required)}
+async function syncName(){const b=booths.find(x=>x.id===me.id);if(!b)return;const n=(myConsent&&myConsent.required&&myConsent.name_public)?String(myConsent.name||"").slice(0,40):"";if((b.pubName||"")===n)return;try{await db.doc("booths/"+me.id).update({pubName:n});b.pubName=n;render()}catch{}}
+async function openConsent(thenBooth){
+  if(!db||!me.id)return;await hasConsent();const c=myConsent||{};
+  $("#dTitle").textContent="개인정보 수집·이용 동의서";
+  $("#dAct").innerHTML='<button class="btn sm" id="cxC">닫기</button>';
+  const row=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`;
+  $("#dBody").innerHTML=`<div class="ed">
+  <p style="margin:0">브랜드 박람회 참가와 수업 평가를 위해 아래 개인정보를 수집·이용합니다. 내용을 읽고 동의 여부를 골라 주세요. 동의서를 내야 전시 부스에 화장품을 등록할 수 있어요.</p>
+  <fieldset><legend>1. 수업 운영·평가를 위한 수집·이용 (필수)</legend>
+  <table class="lab"><tbody>${row("수집·이용 목적","브랜드 박람회 참가자 확인, 부스·팜플렛 제출 확인, 수업 평가")}${row("수집 항목","이름, 학번, 동의 일시, 이 페이지의 계정 식별값(이메일·주소 등은 받지 않음)")}${row("보유·이용 기간","[담당자 확인 필요] 예: 해당 학기 성적 확정 후 ○개월까지, 이후 파기")}${row("거부할 권리와 불이익","동의를 거부할 수 있어요. 거부하면 이 온라인 부스에 등록할 수 없고, 대신 [담당자 확인 필요: 대체 제출 방법]으로 평가받아요.")}${row("열람 범위","담당 교수만 열람. 다른 학생과 방문자에게 보이지 않아요.")}</tbody></table>
+  <div class="f2"><label>이름<input type="text" id="c_name" value="${esc(c.name||"")}" autocomplete="name"></label><label>학번<input type="text" id="c_sid" value="${esc(c.sid||"")}" inputmode="numeric"></label></div>
+  <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="c_req" ${c.required?"checked":""} style="width:22px;height:22px"> 위 내용을 읽었고, 수업 운영·평가를 위한 수집·이용에 동의합니다.</label></fieldset>
+  <fieldset><legend>2. 박람회 페이지에 실명 공개 (선택)</legend>
+  <p class="note" style="margin:0">동의하면 내 부스에 이름이 공개돼요. 동의하지 않으면 브랜드명만 보여요. 공개 페이지는 링크가 있는 누구나 볼 수 있어요. 동의하지 않아도 불이익은 없어요.</p>
+  <div class="kind"><label><input type="radio" name="c_np" value="1" ${c.name_public?"checked":""}> 동의함</label><label><input type="radio" name="c_np" value="0" ${c.required&&!c.name_public?"checked":""}> 동의하지 않음</label></div></fieldset>
+  <fieldset><legend>3. 본인 사진(얼굴) 공개 (선택)</legend>
+  <p class="note" style="margin:0">팜플렛이나 패키지 이미지에 내 얼굴 사진을 넣어 공개하는 것에 대한 동의예요. 동의하지 않으면 얼굴이 나온 사진은 올리지 마세요. 동의하지 않아도 불이익은 없어요.</p>
+  <div class="kind"><label><input type="radio" name="c_pp" value="1" ${c.photo_public?"checked":""}> 동의함</label><label><input type="radio" name="c_pp" value="0" ${c.required&&!c.photo_public?"checked":""}> 동의하지 않음</label></div></fieldset>
+  <p class="note" style="margin:0">언제든 이 화면에서 동의를 바꾸거나 철회할 수 있어요. 필수 동의를 철회하면 부스는 교수님 확인 후 내려갈 수 있어요. 문의: [담당자 확인 필요]</p>
+  ${c.signedAt?`<p class="note" style="margin:0">제출한 날짜: ${esc(kst(c.signedAt))}</p>`:""}
+  </div><div class="edbar"><span class="msg" id="cmsg"></span>${c.required?'<button class="btn sm" id="cWd" type="button">동의 철회</button>':""}<button class="btn acc" id="cSv" type="button">동의서 제출</button></div>`;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+  $("#cxC").onclick=()=>dlg.close();
+  $("#cSv").onclick=async()=>{
+    const name=$("#c_name").value.trim(),sid=$("#c_sid").value.trim(),req=$("#c_req").checked,np=document.querySelector('input[name=c_np]:checked'),pp=document.querySelector('input[name=c_pp]:checked');
+    if(!name||!sid){$("#cmsg").textContent="이름과 학번을 적어 주세요.";return}
+    if(!req){$("#cmsg").textContent="필수 항목에 동의해야 부스를 등록할 수 있어요.";return}
+    if(!np||!pp){$("#cmsg").textContent="실명 공개와 사진 공개에 각각 동의 여부를 골라 주세요.";return}
+    $("#cSv").disabled=true;$("#cmsg").textContent="제출하는 중…";
+    const doc={name:name.slice(0,40),sid:sid.slice(0,20),required:true,name_public:np.value==="1",photo_public:pp.value==="1",version:CONSENT_VER,signedAt:Date.now()};
+    try{await db.doc("consent/"+me.id).set(doc);myConsent=doc;await syncName();$("#cmsg").textContent="제출했어요.";if(thenBooth)openEditor(me.id);else openConsent(false)}
+    catch{$("#cmsg").textContent="제출하지 못했어요. 잠시 뒤 다시 해 보세요.";$("#cSv").disabled=false}
+  };
+  if($("#cWd"))$("#cWd").onclick=()=>{const w=$("#cWd");w.outerHTML='<span class="confirm" id="wdc">정말 철회할까요? <button class="btn sm acc" id="wdY" type="button">철회</button><button class="btn sm" id="wdN" type="button">아니요</button></span>';
+    $("#wdN").onclick=()=>openConsent(false);
+    $("#wdY").onclick=async()=>{try{await db.doc("consent/"+me.id).delete();myConsent=null;await syncName();openConsent(false)}catch{$("#cmsg").textContent="철회하지 못했어요."}}};
+}
 /* ---------- 교수용 제출 현황·채점 ---------- */
 let grades={};
 async function openGrades(){
   if(!db||!me.owner)return;
-  $("#dTitle").textContent="제출 현황·채점 (교수님만 보여요)";
+  $("#dTitle").textContent="교수자 모드 · 동의·제출·채점 (교수님만 보여요)";history.replaceState(null,"","#teacher");
   $("#dAct").innerHTML='<button class="btn sm" id="cpG">표 복사</button><button class="btn sm" id="clG">닫기</button>';
   $("#dBody").innerHTML='<p class="note" style="padding:16px">불러오는 중…</p>';if(!dlg.open)dlg.showModal();
   $("#clG").onclick=()=>dlg.close();
-  try{const s=await db.collection("grades").get();grades={};s.docs.forEach(x=>{if(x.exists)grades[x.id]=x.data()})}catch{}
+  try{const s=await db.collection("grades").get();grades={};s.docs.forEach(x=>{if(x.exists&&x.id!=="rule-test")grades[x.id]=x.data()})}catch{}
+  let cons={};try{const s=await db.collection("consent").get();s.docs.forEach(x=>{if(x.exists)cons[x.id]=x.data()})}catch{}
+  const cName=id=>cons[id]?(cons[id].name||"")+(cons[id].sid?" ("+cons[id].sid+")":""):"";
+  const cCell=id=>{const c=cons[id];return c&&c.required?`<span class="chip p">동의</span><br><span class="note">${esc(kst(c.signedAt))}<br>실명 공개 ${c.name_public?"동의":"거부"} · 사진 공개 ${c.photo_public?"동의":"거부"}</span>`:'<span class="chip">동의 없음</span>'};
   const all=sorted().filter(b=>!b.example);const ex=sorted().length-all.length;
   const done=all.filter(b=>b.pamphletAt).length;
   $("#dBody").innerHTML=`<div class="ed"><p style="margin:0"><b>참가 ${all.length}명 · 팜플렛 제출 ${done}명 · 미제출 ${all.length-done}명</b>${ex?` <span class="note">(예시 부스 ${ex}개는 빼고 셌어요)</span>`:""}</p>
   <p class="note" style="margin:0">점수와 메모는 칸을 벗어나면 저장되고, 학생에게는 보이지 않아요. ‘표 복사’로 엑셀에 붙여 넣을 수 있어요.</p>
-  <div class="scroll"><table class="gt"><thead><tr><th>번호</th><th>브랜드 · 참가자</th><th>분야</th><th>팜플렛</th><th>점수</th><th>메모</th><th></th></tr></thead><tbody>${all.length?all.map(b=>{const g=grades[b.id]||{},n=no(sorted().indexOf(b));return `<tr data-id="${esc(b.id)}"><td>${n}</td><td><b>${esc(b.brand||"-")}</b><br><span class="note">${esc(b.student||"")}</span></td><td>${CATS[catOf(b)]}</td><td>${b.pamphletAt?`<span class="chip p">제출</span><br><span class="note">${esc(kst(b.pamphletAt))}</span>`:'<span class="chip">미제출</span>'}</td><td><input type="number" inputmode="decimal" data-f="score" value="${esc(g.score??"")}" aria-label="${esc(n)} 점수"></td><td><textarea data-f="memo" aria-label="${esc(n)} 메모">${esc(g.memo||"")}</textarea></td><td><button class="btn sm" data-open="${esc(b.id)}" type="button">부스</button></td></tr>`}).join(""):'<tr><td colspan="7">아직 학생 부스가 없어요.</td></tr>'}</tbody></table></div><span class="note" id="gMsg"></span></div>`;
+  <div class="scroll"><table class="gt"><thead><tr><th>번호</th><th>브랜드 · 학생</th><th>분야</th><th>개인정보 동의</th><th>팜플렛</th><th>점수</th><th>메모</th><th></th></tr></thead><tbody>${all.length?all.map(b=>{const g=grades[b.id]||{},n=no(sorted().indexOf(b));return `<tr data-id="${esc(b.id)}"><td>${n}</td><td><b>${esc(b.brand||"-")}</b><br><span class="note">${esc(cName(b.id)||"이름 미확인")}</span></td><td>${CATS[catOf(b)]}</td><td>${cCell(b.id)}</td><td>${b.pamphletAt?`<span class="chip p">제출</span><br><span class="note">${esc(kst(b.pamphletAt))}</span>`:'<span class="chip">미제출</span>'}</td><td><input type="number" inputmode="decimal" data-f="score" value="${esc(g.score??"")}" aria-label="${esc(n)} 점수"></td><td><textarea data-f="memo" aria-label="${esc(n)} 메모">${esc(g.memo||"")}</textarea></td><td><button class="btn sm" data-open="${esc(b.id)}" type="button">부스</button></td></tr>`}).join(""):'<tr><td colspan="8">아직 학생 부스가 없어요.</td></tr>'}</tbody></table></div>${(()=>{const nob=Object.keys(cons).filter(id=>!booths.some(b=>b.id===id));return nob.length?`<p class="note" style="margin:0">동의서만 내고 아직 부스가 없는 학생: ${nob.map(id=>esc(cName(id))).join(", ")}</p>`:""})()}<span class="note" id="gMsg"></span></div>`;
   const tb=$("#dBody");
   tb.onclick=e=>{const o=e.target.dataset.open;if(o)openBooth(o)};
   tb.onchange=async e=>{const t=e.target,f=t.dataset.f,tr=t.closest("tr");if(!f||!tr)return;const id=tr.dataset.id,g=Object.assign({},grades[id]);g[f]=f==="score"?(t.value===""?"":+t.value):t.value;g.updatedAt=Date.now();try{await db.doc("grades/"+id).set(g);grades[id]=g;$("#gMsg").textContent="저장했어요."}catch{$("#gMsg").textContent="저장하지 못했어요."}};
-  $("#cpG").onclick=async()=>{const rows=[["번호","브랜드","참가자","분야","팜플렛 제출","제출 시각","점수","메모"],...all.map(b=>{const g=grades[b.id]||{};return [no(sorted().indexOf(b)),b.brand||"",b.student||"",CATS[catOf(b)],b.pamphletAt?"제출":"미제출",kst(b.pamphletAt),g.score??"",String(g.memo||"").replace(/\s+/g," ")]})];
+  $("#cpG").onclick=async()=>{const rows=[["번호","브랜드","학생","분야","개인정보 동의","동의 시각","실명 공개","사진 공개","팜플렛 제출","제출 시각","점수","메모"],...all.map(b=>{const g=grades[b.id]||{},c=cons[b.id]||{};return [no(sorted().indexOf(b)),b.brand||"",cName(b.id),CATS[catOf(b)],c.required?"동의":"없음",kst(c.signedAt),c.required?(c.name_public?"동의":"거부"):"",c.required?(c.photo_public?"동의":"거부"):"",b.pamphletAt?"제출":"미제출",kst(b.pamphletAt),g.score??"",String(g.memo||"").replace(/\s+/g," ")]})];
     try{await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));$("#gMsg").textContent="표를 복사했어요. 엑셀에 붙여 넣으세요."}catch{$("#gMsg").textContent="복사하지 못했어요."}};
 }
 /* ---------- events ---------- */
@@ -431,7 +475,8 @@ $("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;filter=b.d
 $("#q").oninput=e=>{query=e.target.value;render()};
 $("#gradeBtn").onclick=openGrades;
 $("#addBtn").onclick=()=>openEditor("b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
-$("#myBtn").onclick=()=>{booths.some(b=>b.id===me.id)?openEditor(me.id):openEditor(me.id)};
+$("#myBtn").onclick=async()=>{if(await hasConsent())openEditor(me.id);else openConsent(true)};
+$("#consBtn").onclick=()=>openConsent(false);
 function fromHash(){const m=location.hash.match(/^#booth-([A-Za-z0-9-]+)$/);if(m&&booths.some(b=>b.id===m[1]))openBooth(m[1])}
 window.addEventListener("hashchange",fromHash);
 
