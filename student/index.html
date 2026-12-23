@@ -582,7 +582,7 @@ async function openConsent(thenBooth){
   <fieldset><legend>3. 본인 사진(얼굴) 공개 (선택)</legend>
   <p class="note" style="margin:0">팜플렛이나 패키지 이미지에 내 얼굴 사진을 넣어 공개하는 것에 대한 동의예요. 동의하지 않으면 얼굴이 나온 사진은 올리지 마세요. 동의하지 않아도 불이익은 없어요.</p>
   <div class="kind"><label><input type="radio" name="c_pp" value="1" ${c.photo_public?"checked":""}> 동의함</label><label><input type="radio" name="c_pp" value="0" ${c.required&&!c.photo_public?"checked":""}> 동의하지 않음</label></div></fieldset>
-  <p class="note" style="margin:0">언제든 이 화면에서 동의를 바꾸거나 철회할 수 있어요. 필수 동의를 철회하면 부스는 교수님 확인 후 내려갈 수 있어요. 문의: 교수님 학교 메일(첫 시간 수업 안내문에 있어요)</p>
+  <p class="note" style="margin:0">언제든 이 화면에서 동의를 바꾸거나 철회할 수 있어요. 필수 동의를 철회하면 부스는 교수님 확인 후 내려갈 수 있어요. 문의: kjh9205@sen.go.kr</p>
   ${c.signedAt?`<p class="note" style="margin:0">제출한 날짜: ${esc(kst(c.signedAt))}</p>`:""}
   </div><div class="edbar"><span class="msg" id="cmsg"></span>${c.required?'<button class="btn sm" id="cWd" type="button">동의 철회</button>':""}<button class="btn acc" id="cSv" type="button">동의서 제출</button></div>`;
   if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
