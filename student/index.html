@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>명지전문대학 뷰티매니지먼트과 브랜드 박람회</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="대학 뷰티 학과 학생들이 직접 만든 가상 화장품 브랜드를 개인 부스로 전시하는 온라인 박람회 페이지입니다. 전시장 평면도와 부스 카드에서 브랜드를 고르면 로고, 콘셉트, 핵심 성분, 전성분, 기능성 여부, 표시사항, 교육용 가상 바코드, 패키지 디자인, 가격, 타깃 고객을 볼 수 있습니다. 콘크리트 회색과 선명한 주홍색의 도시적인 전시장 디자인이며, 허용된 참가자만 자기 부스를 고칠 수 있습니다.">
+<meta name="claude:search" content="대학 뷰티 학과 학생들이 직접 만든 가상 화장품 브랜드를 개인 부스로 전시하는 온라인 박람회 페이지입니다. 부스 배치도와 부스 카드에서 브랜드를 고르면 로고, 콘셉트, 핵심 성분, 전성분, 기능성 여부, 표시사항, 교육용 가상 바코드, 패키지 디자인, 가격, 타깃 고객을 볼 수 있습니다. 봄 햇살 같은 노랑·벚꽃 분홍·산호색의 화사한 전시장 디자인이며, 허용된 참가자만 자기 부스를 고칠 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ecebe7,#111112);--bg2:light-dark(#dfddd7,#1b1b1d);--card:light-dark(#fbfaf8,#1f1f22);
---ink:light-dark(#121212,#f1f0ec);--mute:light-dark(#5d5b57,#a9a7a2);--line:light-dark(#cfccc5,#34343a);
---acc:#ff4b23;--acc-ink:#fff;--hall:light-dark(#d4d1ca,#232326)}
+--bg:light-dark(#fffdf6,#241a24);--bg2:light-dark(#fff3c4,#33242f);--card:light-dark(#ffffff,#2e222c);
+--ink:light-dark(#3b2632,#fff1e4);--mute:light-dark(#7a6470,#cdb6bd);--line:light-dark(#f1dfc9,#4a3642);
+--acc:light-dark(#f2604f,#ff8a78);--acc-ink:#fff;--hall:light-dark(#fff6d2,#2f2330);
+--sun:light-dark(#ffe17a,#5a3f3a);--petal:light-dark(#ffd3d6,#5c3443);--leaf:#7fb85c;--r:18px;
+--sh:0 1px 2px rgb(120 70 40/.06),0 10px 28px -12px rgb(200 110 70/.28)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
@@ -44,7 +46,7 @@ h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08;margin:0 0 18px;font-weight
 .plan{width:100%;height:auto;display:block}
 .plan .bth{cursor:pointer}
 .plan .bth:hover rect.b,.plan .bth:focus rect.b{fill:var(--acc)}
-.plan text{font-family:"Gothic A1",sans-serif}
+.plan text{font-family:"Gowun Dodum",sans-serif}
 .status{font-size:13px;color:var(--mute);padding:10px 0}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:26px 0 18px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -149,6 +151,74 @@ dialog::backdrop{background:rgba(10,10,10,.6)}
 #printArea{display:none}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;color:#000;background:#fff;font-size:11pt}#printArea .pp{page-break-after:always;break-after:page}#printArea h2{font-size:14pt;margin:14px 0 6px}#printArea h4{font-size:11pt;margin:10px 0 4px}#printArea table{width:100%;border-collapse:collapse}#printArea th,#printArea td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}#printArea p{white-space:pre-wrap;margin:4px 0}.pph{font-size:9pt;color:#444}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* ---------- 봄날의 햇살 ---------- */
+h1,h2,h3,.band h3,.card .br b,.price b,.stats b,.essay h3,.sub h4,.mark{font-family:"Hahmlet","Nanum Myeongjo",serif;letter-spacing:-.01em}
+h1{font-weight:800}h2{font-weight:700}
+header.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.mark{font-weight:700;font-size:17px}
+.mark i{width:26px;height:26px;border-radius:50%;clip-path:none;background:radial-gradient(circle at 38% 36%,#fff6c2 0 18%,#ffd34d 46%,#ffb03a 100%);box-shadow:0 0 0 5px light-dark(#fff1b8,#4a3530)}
+.btn{border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;color:var(--ink)}
+.btn:hover{border-color:var(--acc)}
+.btn.solid{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 6px 16px -8px var(--acc)}
+.pill{border-radius:999px;background:var(--card)}
+.pill.on{background:light-dark(#ffe9e4,#4a2d33);border-color:transparent}
+.hero{position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(170deg,light-dark(#fff4c7,#3a2a33) 0%,light-dark(#ffe9d6,#2c2029) 55%,light-dark(#ffe0e3,#26192a) 100%)}
+.hero::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,light-dark(#fff8d8,#6b4a3a) 0 30%,light-dark(rgb(255 225 122/.55),rgb(255 170 120/.14)) 52%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero .kick{color:var(--acc);font-size:15px;font-weight:400}
+.hero .lead{opacity:1;color:var(--mute)}
+.stats{border-top:1px solid light-dark(rgb(59 38 50/.14),rgb(255 241 228/.18))}
+.stats b{color:var(--acc);font-weight:700}
+.stats span{opacity:1;color:var(--mute)}
+.planw{position:relative}
+.planw{padding-top:34px}.planw .branch{position:absolute;width:38%;max-width:230px;top:-30px;right:-34px;pointer-events:none;z-index:1;transform:scaleX(-1)}
+.plan{border-radius:24px;box-shadow:var(--sh);overflow:hidden;background:var(--hall)}
+.plan .bth:hover .roof,.plan .bth:focus .roof{transform:translateY(-3px)}
+.plan .roof{transition:transform .15s}
+.plan .bth:focus{outline:none}.plan .bth:focus-visible .b{stroke:var(--acc);stroke-width:3}
+.tools{padding:34px 0 20px}
+.seg button{border-radius:999px;border-color:var(--line);background:var(--card);font-weight:400;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.search{border-radius:999px;padding:0 18px;border-color:var(--line)}
+.grid{gap:22px}
+.card{border:0;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgb(120 70 40/.08),0 18px 34px -14px rgb(240 110 80/.4)}
+.card .vis{background:linear-gradient(160deg,var(--bg2),var(--petal))}
+.card .no{left:12px;top:12px;border-radius:999px;background:rgb(255 255 255/.88);color:#3b2632;font-weight:700;padding:3px 11px}
+.card .ex{right:12px;top:12px;border-radius:999px;background:var(--acc);font-weight:700;padding:3px 11px}
+.card .tx{padding:16px 18px 18px}
+.card .br img{border-radius:9px;border:0;box-shadow:0 0 0 2px var(--line)}
+.card .br b{font-weight:700}
+.chip{border-radius:999px;border-color:var(--line);font-weight:400;padding:2px 10px;background:var(--bg)}
+.chip.f{background:light-dark(#ffe9e4,#4a2d33);border-color:transparent}
+.chip.c{background:light-dark(#fff1b8,#4a3a2a);color:var(--ink);border-color:transparent}
+.empty{border-radius:var(--r);border-color:var(--acc);background:var(--card)}
+footer{background:light-dark(#fff3c4,#2c2029);border-top:0}
+dialog{border-radius:24px 24px 0 0;box-shadow:0 30px 80px -20px rgb(80 30 40/.45)}
+@media(min-width:1100px){dialog{border-radius:24px;max-height:94dvh}}
+dialog::backdrop{background:rgb(70 40 50/.45);backdrop-filter:blur(2px)}
+.dhead{background:var(--bg)}
+.band{border-radius:0}
+.band .logo{border-radius:22px}
+.band h3{font-weight:700}
+.pkg{border-radius:var(--r);background:linear-gradient(160deg,var(--bg2),var(--petal))}
+.price{border-bottom:2px dotted var(--acc)}
+.price b{font-weight:700}
+.bc,.inci,.keys li,.story div,.lab,.ed fieldset,.sub,.ok,.warn{border-radius:14px}
+.lab{overflow:hidden}
+.sec h4{color:var(--acc);font-size:14px}
+.kind .big{border-radius:999px;border-width:1.5px}
+.ed fieldset{border-color:var(--line)}
+.ed legend{font-family:"Hahmlet",serif;font-weight:700}
+.ed input[type=text],.ed input[type=number],.ed input[type=email],.ed input[type=password],.ed select,.ed textarea{border-radius:12px;border-color:var(--line);background:var(--bg)}
+.ed input:focus,.ed textarea:focus,.ed select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px light-dark(#ffe0da,#5a2f35)}
+.sub{border:1.5px solid var(--acc)}
+.pam a{border-radius:12px}
+.gt th{background:var(--bg2)}
+.edbar{background:var(--bg)}
+@media(prefers-reduced-motion:reduce){.plan .roof{transition:none}}
 </style>
 </head>
 <body>
@@ -164,7 +234,8 @@ dialog::backdrop{background:rgba(10,10,10,.6)}
     <p class="lead">성분을 고르고, 바코드를 만들고, 패키지를 입힌 학생 브랜드가 한 전시장에 모였습니다. 부스를 눌러 브랜드의 이야기와 제품 표시사항을 확인해 보세요.</p>
     <div class="stats" id="stats"></div>
   </div>
-  <svg class="plan" id="plan" role="group" aria-label="전시장 평면도. 부스를 누르면 부스가 열립니다."></svg>
+  <div class="planw"><svg class="branch" viewBox="0 0 260 170" aria-hidden="true"><path d="M4 22 C70 30 120 52 176 96 S236 150 256 162" fill="none" stroke="#8a5a44" stroke-width="5" stroke-linecap="round"/><path d="M92 46 C104 22 128 14 150 16 M150 84 C168 66 196 62 214 70" fill="none" stroke="#8a5a44" stroke-width="3" stroke-linecap="round"/><g fill="#ffc4cc" stroke="#f59aa8" stroke-width="1"><g transform="translate(60 30)"><circle r="9" cx="0" cy="-9"/><circle r="9" cx="8.6" cy="-2.8"/><circle r="9" cx="5.3" cy="7.3"/><circle r="9" cx="-5.3" cy="7.3"/><circle r="9" cx="-8.6" cy="-2.8"/><circle r="4" fill="#ffe17a" stroke="none"/></g><g transform="translate(150 16) scale(.8)"><circle r="9" cx="0" cy="-9"/><circle r="9" cx="8.6" cy="-2.8"/><circle r="9" cx="5.3" cy="7.3"/><circle r="9" cx="-5.3" cy="7.3"/><circle r="9" cx="-8.6" cy="-2.8"/><circle r="4" fill="#ffe17a" stroke="none"/></g><g transform="translate(176 98) scale(1.1)"><circle r="9" cx="0" cy="-9"/><circle r="9" cx="8.6" cy="-2.8"/><circle r="9" cx="5.3" cy="7.3"/><circle r="9" cx="-5.3" cy="7.3"/><circle r="9" cx="-8.6" cy="-2.8"/><circle r="4" fill="#ffe17a" stroke="none"/></g><g transform="translate(214 70) scale(.7)"><circle r="9" cx="0" cy="-9"/><circle r="9" cx="8.6" cy="-2.8"/><circle r="9" cx="5.3" cy="7.3"/><circle r="9" cx="-5.3" cy="7.3"/><circle r="9" cx="-8.6" cy="-2.8"/><circle r="4" fill="#ffe17a" stroke="none"/></g></g><g fill="#9fd07a"><ellipse cx="116" cy="62" rx="10" ry="4.5" transform="rotate(30 116 62)"/><ellipse cx="232" cy="150" rx="9" ry="4" transform="rotate(50 232 150)"/></g><g fill="#ffd3d8"><ellipse cx="38" cy="78" rx="5" ry="3" transform="rotate(-20 38 78)"/><ellipse cx="120" cy="140" rx="4.5" ry="2.6" transform="rotate(25 120 140)"/></g></svg>
+  <svg class="plan" id="plan" role="group" aria-label="전시장 배치도. 부스를 누르면 부스가 열립니다."></svg></div>
 </div></section>
 
 <main class="wrap">
@@ -250,9 +321,10 @@ function loginBox(){
    <div class="edbar"><span class="msg" id="bfM"></span><button class="btn acc" type="button" id="bfGo">로그인</button></div>`);
   const go=async()=>{$("#bfGo").disabled=true;$("#bfM").textContent="확인하는 중…";
     try{const r=await fetch(CFG.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify({email:$("#bfE").value.trim(),password:$("#bfP").value})});
-      const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error("login");auth={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};SS.setItem(K_AUTH,JSON.stringify(auth));
+      const j=await r.json().catch(()=>({}));if(!r.ok){const c=String(j.error_code||j.code||j.error||""),m=String(j.msg||j.message||j.error_description||"");
+        $("#bfM").textContent=/email_not_confirmed|not confirmed/i.test(c+m)?"이메일 확인이 안 된 계정이에요. Supabase Users에서 이 계정을 확인(Confirm) 처리해 주세요.":/invalid/i.test(c+m)?"이메일이나 비밀번호가 맞지 않아요.":`로그인하지 못했어요(${r.status} ${c} ${m}).`.slice(0,200);$("#bfGo").disabled=false;return}auth={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};SS.setItem(K_AUTH,JSON.stringify(auth));
       const w=await rpc("bf_whoami",{p_code:null});if(!w||!w.owner){$("#bfM").textContent="로그인은 됐지만 관리자 계정으로 등록되지 않았어요(설정 안내 6단계).";$("#bfGo").disabled=false;return}location.reload()}
-    catch{$("#bfM").textContent="이메일이나 비밀번호가 맞지 않아요.";$("#bfGo").disabled=false}};
+    catch(e){$("#bfM").textContent=location.protocol==="file:"||location.protocol==="https:"?`서버에 연결하지 못했어요(${String(e&&e.message||e).slice(0,80)}). 이 파일을 Claude 앱 안이 아니라 크롬이나 엣지에서 열어 주세요.`:"서버에 연결하지 못했어요.";$("#bfGo").disabled=false}};
   $("#bfGo").onclick=go;$("#bfP").onkeydown=e=>{if(e.key==="Enter")go()}}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function codeMgr(){
@@ -352,15 +424,16 @@ function render(){
 function safeColor(c){return /^#[0-9a-fA-F]{6}$/.test(c||"")?c:"#3a3a3d"}
 function drawPlan(all){
   const svg=$("#plan");const n=Math.max(all.length,6),cols=n<=8?4:n<=15?5:6,rows=Math.ceil(n/cols);
-  const W=640,pad=28,gap=14,bw=(W-pad*2-gap*(cols-1))/cols,bh=bw*.72,top=56,H=top+rows*(bh+gap)+70;
+  const W=640,pad=30,gap=16,bw=(W-pad*2-gap*(cols-1))/cols,bh=bw*.86,top=64,H=top+rows*(bh+gap)+78;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="var(--hall)"/>`;
-  for(let x=0;x<W;x+=32)s+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="currentColor" stroke-opacity=".06"/>`;
-  s+=`<text x="${pad}" y="34" font-size="15" font-weight="800" fill="var(--ink)">HALL 1 · 전시장 평면도</text><text x="${W-pad}" y="34" font-size="13" fill="var(--mute)" text-anchor="end">부스 ${all.length}개</text>`;
-  for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols),x=pad+c*(bw+gap),y=top+r*(bh+gap),b=all[i];
-    if(b){s+=`<g class="bth" tabindex="0" role="button" data-id="${esc(b.id)}" aria-label="${esc(no(i)+" "+(b.brand||"부스"))}"><rect class="b" x="${x}" y="${y}" width="${bw}" height="${bh}" fill="${esc(safeColor(b.color))}"/><rect x="${x}" y="${y}" width="${bw}" height="6" fill="var(--acc)"/><text x="${x+10}" y="${y+26}" font-size="12" font-weight="800" fill="#fff" fill-opacity=".8">${no(i)}</text><text x="${x+10}" y="${y+bh-12}" font-size="${bw<100?12:14}" font-weight="900" fill="#fff">${esc(clip(b.brand||"부스",bw<100?7:11))}</text></g>`}
-    else s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="none" stroke="var(--mute)" stroke-dasharray="5 5" stroke-opacity=".6"/><text x="${x+bw/2}" y="${y+bh/2+5}" font-size="12" fill="var(--mute)" text-anchor="middle">빈 부스</text>`}
-  const ey=H-44;s+=`<rect x="${W/2-70}" y="${ey}" width="140" height="30" fill="var(--acc)"/><text x="${W/2}" y="${ey+20}" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">입구 ENTRANCE</text>`;
+  let s=`<defs><linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hall)"/><stop offset="1" stop-color="var(--bg2)"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#gSky)"/>`;
+  s+=`<path d="M0 ${H-58} C${W*.25} ${H-74} ${W*.6} ${H-44} ${W} ${H-66} V${H} H0Z" fill="var(--petal)" opacity=".7"/>`;
+  s+=`<text x="${pad}" y="40" font-size="17" fill="var(--ink)" style="font-family:Hahmlet,serif;font-weight:700">봄 햇살 마당 · 부스 배치도</text><text x="${pad}" y="40" dx="250" font-size="14" fill="var(--mute)">부스 ${all.length}개</text>`;
+  for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols),x=pad+c*(bw+gap),y=top+r*(bh+gap),b=all[i],rh=bh*.26,k=6,sw=bw/k;
+    if(b){const col=esc(safeColor(b.color));let st="";for(let j=0;j<k;j++)st+=`<path d="M${x+j*sw} ${y} h${sw} v${rh} a${sw/2} ${sw/2*.7} 0 0 1 -${sw} 0z" style="fill:${j%2?"#fff":`color-mix(in srgb,${col} 62%,#ffd6c8)`}"/>`;
+      s+=`<g class="bth" tabindex="0" role="button" data-id="${esc(b.id)}" aria-label="${esc(no(i)+" "+(b.brand||"부스"))}"><ellipse cx="${x+bw/2}" cy="${y+bh+2}" rx="${bw*.48}" ry="5" fill="#a06a50" opacity=".14"/><rect class="b" x="${x+4}" y="${y+rh*.6}" width="${bw-8}" height="${bh-rh*.6}" rx="10" fill="var(--card)" stroke="var(--line)"/><g class="roof">${st}</g><text x="${x+bw/2}" y="${y+rh+bh*.27}" font-size="11.5" fill="var(--mute)" text-anchor="middle">${no(i)}</text><text x="${x+bw/2}" y="${y+bh-12}" font-size="${bw<100?12:14}" fill="var(--ink)" text-anchor="middle" style="font-family:Hahmlet,serif;font-weight:700">${esc(clip(b.brand||"부스",bw<100?7:11))}</text></g>`}
+    else s+=`<rect x="${x+4}" y="${y+rh*.6}" width="${bw-8}" height="${bh-rh*.6}" rx="10" fill="none" stroke="var(--mute)" stroke-dasharray="4 6" stroke-opacity=".5"/><text x="${x+bw/2}" y="${y+bh/2+10}" font-size="12" fill="var(--mute)" text-anchor="middle">빈 자리</text>`}
+  const ey=H-46;s+=`<rect x="${W/2-66}" y="${ey}" width="132" height="32" rx="16" fill="var(--acc)"/><text x="${W/2}" y="${ey+21}" font-size="13.5" fill="#fff" text-anchor="middle">입구 · 어서 오세요</text>`;
   svg.innerHTML=s;
 }
 const clip=(s,n)=>[...s].length>n?[...s].slice(0,n-1).join("")+"…":s;
