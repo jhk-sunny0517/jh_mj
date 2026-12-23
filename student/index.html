@@ -3,46 +3,817 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>참가자 입구 · 명지전문대학 뷰티매니지먼트과 브랜드 박람회</title>
+<title>명지전문대학 뷰티매니지먼트과 브랜드 박람회</title>
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="대학 뷰티 학과 학생들이 직접 만든 가상 화장품 브랜드를 개인 부스로 전시하는 온라인 박람회 페이지입니다. 전시장 평면도와 부스 카드에서 브랜드를 고르면 로고, 콘셉트, 핵심 성분, 전성분, 기능성 여부, 표시사항, 교육용 가상 바코드, 패키지 디자인, 가격, 타깃 고객을 볼 수 있습니다. 콘크리트 회색과 선명한 주홍색의 도시적인 전시장 디자인이며, 허용된 참가자만 자기 부스를 고칠 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ecebe7;--ink:#121212;--mute:#5d5b57;--line:#cfccc5;--card:#fbfaf8;--acc:#ff4b23}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Gothic A1",system-ui,sans-serif}
-header{background:var(--ink);color:var(--bg);padding:36px 0 30px}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-.kick{color:var(--acc);font-weight:700;font-size:14px;margin:0 0 8px}
-h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.15;font-weight:900;word-break:keep-all}
-header p{margin:12px 0 0;opacity:.8;word-break:keep-all}
-main{padding:28px 0 60px}
-ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
-li{background:var(--card);border:1px solid var(--line);padding:16px 18px 16px 64px;position:relative;counter-increment:s;word-break:keep-all}
-li::before{content:counter(s);position:absolute;left:18px;top:14px;width:32px;height:32px;background:var(--ink);color:#fff;font-weight:900;display:grid;place-items:center}
-li b{display:block;font-size:18px}
-li span{color:var(--mute);font-size:15px}
-.go{display:flex;align-items:center;justify-content:center;min-height:60px;margin:26px 0 12px;background:var(--acc);color:#fff;font-weight:900;font-size:20px;text-decoration:none}
-.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.note{font-size:14px;color:var(--mute);word-break:keep-all}
+:root{color-scheme:light dark;
+--bg:light-dark(#ecebe7,#111112);--bg2:light-dark(#dfddd7,#1b1b1d);--card:light-dark(#fbfaf8,#1f1f22);
+--ink:light-dark(#121212,#f1f0ec);--mute:light-dark(#5d5b57,#a9a7a2);--line:light-dark(#cfccc5,#34343a);
+--acc:#ff4b23;--acc-ink:#fff;--hall:light-dark(#d4d1ca,#232326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;min-height:60px}
+.mark{display:flex;gap:10px;align-items:center;font-weight:800}
+.mark i{width:22px;height:22px;background:var(--acc);display:block;clip-path:polygon(0 0,100% 0,100% 62%,62% 100%,0 100%)}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute);white-space:nowrap}
+.pill.on{border-color:var(--acc);color:var(--acc)}
+.btn{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:transparent;border-radius:0;font-weight:700;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{background:var(--ink);color:var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(28px,5vw,56px);align-items:center}
+.kick{font-size:14px;font-weight:700;color:var(--acc);margin:0 0 14px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08;margin:0 0 18px;font-weight:900;letter-spacing:-.02em;word-break:keep-all}
+.lead{font-size:17px;max-width:34em;margin:0 0 24px;opacity:.82;word-break:keep-all}
+.stats{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.stats div{padding:14px 22px 0 0;margin-right:22px}
+.stats b{display:block;font-size:34px;line-height:1;font-weight:900}
+.stats span{font-size:13px;opacity:.7}
+.plan{width:100%;height:auto;display:block}
+.plan .bth{cursor:pointer}
+.plan .bth:hover rect.b,.plan .bth:focus rect.b{fill:var(--acc)}
+.plan text{font-family:"Gothic A1",sans-serif}
+.status{font-size:13px;color:var(--mute);padding:10px 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:26px 0 18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);font-size:16px;width:min(320px,100%)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0;font-weight:900;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding-bottom:48px}
+.card{background:var(--card);border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card .vis{aspect-ratio:4/3;background:var(--bg2);display:grid;place-items:center;overflow:hidden;position:relative}
+.card .vis img{width:100%;height:100%;object-fit:cover}
+.card .no{position:absolute;left:0;top:0;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;padding:4px 10px}
+.card .ex{position:absolute;right:0;top:0;background:var(--acc);color:#fff;font-size:12px;font-weight:800;padding:4px 10px}
+.card .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.card .br{display:flex;gap:10px;align-items:center}
+.card .br img{width:34px;height:34px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.card .br b{font-size:18px;font-weight:900;line-height:1.2}
+.card .pd{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;font-weight:700;padding:3px 8px;border:1px solid var(--line);white-space:nowrap}
+.chip.f{border-color:var(--acc);color:var(--acc)}
+.chip.c{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.empty{padding:40px;border:1px dashed var(--line);text-align:center;color:var(--mute);grid-column:1/-1}
+footer{background:var(--bg2);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{padding-top:26px;padding-bottom:34px;display:grid;gap:8px}
+dialog{border:0;padding:0;width:min(1080px,100vw);max-height:100dvh;background:var(--bg);color:var(--ink);margin:auto}
+dialog::backdrop{background:rgba(10,10,10,.6)}
+.dhead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.dhead .t{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dhead .act{display:flex;gap:8px;flex:none}
+.band{color:#fff;padding:clamp(20px,4vw,40px) clamp(16px,4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.band .logo{width:clamp(84px,12vw,120px);aspect-ratio:1;background:#fff;display:grid;place-items:center;overflow:hidden}
+.band .logo img{width:100%;height:100%;object-fit:contain}
+.band h3{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05;font-weight:900}
+.band p{margin:8px 0 0;max-width:46em;word-break:keep-all;opacity:.92}
+.band .stu{font-size:13px;opacity:.85;margin-top:10px}
+.dbody{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);padding:clamp(16px,3vw,36px)}
+.pkg{background:var(--bg2);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.pkg img{width:100%;height:100%;object-fit:contain}
+.price{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding:14px 0 8px;margin-bottom:14px}
+.price b{font-size:30px;font-weight:900}
+.bc{background:#fff;color:#111;padding:14px 16px 10px;border:1px solid var(--line)}
+.bc svg{width:100%;height:auto;display:block}
+.bc small{display:block;font-size:12px;color:#444;margin-top:6px}
+.sec{margin:0 0 22px}
+.sec h4{font-size:13px;font-weight:800;color:var(--acc);margin:0 0 8px}
+.sec p{margin:0;word-break:keep-all}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.keys li{background:var(--card);border:1px solid var(--line);padding:10px 12px}
+.keys b{font-weight:800}.keys em{font-style:normal;color:var(--acc);font-weight:800;margin-left:6px}
+.keys span{display:block;font-size:14px;color:var(--mute);word-break:keep-all}.keys span i{font-style:normal;font-weight:800;color:var(--ink);margin-right:6px}
+.inci{background:var(--card);border:1px solid var(--line);padding:12px;font-size:14px;line-height:1.7}
+.kind{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kind .big{font-size:15px;font-weight:900;padding:6px 12px;border:2px solid var(--ink)}
+.kind .big.f{border-color:var(--acc);background:var(--acc);color:#fff}
+.lab{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line)}
+.lab th,.lab td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.lab th{width:8.5em;font-weight:700;color:var(--mute)}
+.caut{margin:0;padding-left:1.2em;font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:8px;word-break:keep-all}
+/* editor */
+.ed{padding:clamp(16px,3vw,32px);display:grid;gap:22px}
+.ed fieldset{border:1px solid var(--line);padding:14px 16px 16px;margin:0;display:grid;gap:12px;background:var(--card)}
+.ed legend{font-weight:900;padding:0 6px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ed label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.ed label small{font-weight:400;color:var(--mute)}
+.ed input[type=text],.ed input[type=number],.ed select,.ed textarea{min-height:44px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);font-size:16px;border-radius:0;width:100%}
+.ed textarea{min-height:90px;resize:vertical}
+.krow{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:8px;align-items:start;padding-bottom:10px;border-bottom:1px dashed var(--line)}.krow .kw{grid-column:1/-1}
+.essay h3{font-size:22px;margin:0 0 6px;word-break:keep-all}.essay h4{font-size:15px;color:var(--acc);margin:18px 0 6px}.essay p{white-space:pre-wrap;margin:0;line-height:1.75;word-break:keep-all}
+.story{display:grid;gap:10px}.story div{background:var(--card);border:1px solid var(--line);padding:10px 12px}.story b{display:block;font-size:13px;color:var(--mute)}.story p{white-space:pre-wrap}
+.krow button{min-height:44px}
+.imgpick{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.imgpick .pv{width:96px;height:96px;background:var(--bg2);display:grid;place-items:center;overflow:hidden;font-size:12px;color:var(--mute);text-align:center}
+.imgpick .pv img{width:100%;height:100%;object-fit:contain}
+.warn{border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));padding:10px 12px;font-size:14px}
+.warn ul{margin:4px 0 0;padding-left:1.2em}
+.ok{border-left:4px solid #2f8f5b;padding:10px 12px;font-size:14px;background:var(--card)}
+.edbar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center}
+.edbar .msg{flex:1;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.pamw{padding:0 clamp(16px,3vw,36px) clamp(16px,3vw,36px)}
+.sub{border:2px solid var(--acc);padding:16px;background:var(--card)}
+.sub h4{font-size:18px;font-weight:900;margin:0 0 6px}
+.pam{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.pam a{display:block;background:var(--bg2);aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line)}
+.pam img{width:100%;height:100%;object-fit:cover}
+.upl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.upl input{font-size:14px;max-width:100%}
+.chip.p{background:#2f8f5b;border-color:#2f8f5b;color:#fff}
+.gt{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+.gt th,.gt td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.gt th{background:var(--bg2);white-space:nowrap}
+.gt input,.gt textarea{width:100%;min-height:40px;border:1px solid var(--line);background:var(--bg);padding:6px 8px;font-size:16px}
+.gt textarea{min-width:200px;resize:vertical}
+.gt input{width:5.5em}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.dbody{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.band{grid-template-columns:minmax(0,1fr)}.krow{grid-template-columns:minmax(0,1fr) 80px 44px}.lab th{width:6.5em}}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;color:#000;background:#fff;font-size:11pt}#printArea .pp{page-break-after:always;break-after:page}#printArea h2{font-size:14pt;margin:14px 0 6px}#printArea h4{font-size:11pt;margin:10px 0 4px}#printArea table{width:100%;border-collapse:collapse}#printArea th,#printArea td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}#printArea p{white-space:pre-wrap;margin:4px 0}.pph{font-size:9pt;color:#444}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <p class="kick">참가자 입구</p>
-  <h1>명지전문대학 뷰티매니지먼트과 브랜드 박람회</h1>
-  <p>내 브랜드 부스를 만들고 팜플렛과 답안을 제출하는 곳이에요. 처음 한 번만 아래 순서대로 준비해 주세요.</p>
+<header class="top"><div class="wrap">
+  <div class="mark"><i aria-hidden="true"></i>MJC 뷰티매니지먼트과 브랜드 박람회</div>
+  <div class="who"><span class="pill" id="role">관람 모드</span><button class="btn sm" id="consBtn" hidden>개인정보 동의서</button><button class="btn sm" id="essayBtn" hidden>내 평가 답안</button><button class="btn sm" id="gradeBtn" hidden>교수자 모드</button><button class="btn sm acc" id="addBtn" hidden>부스 추가</button><button class="btn sm solid" id="myBtn" hidden>내 부스 만들기</button></div>
 </div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="kick">맞춤형 화장품 조제 및 관리 · 학생 브랜드 전시</p>
+    <h1>명지전문대학 뷰티매니지먼트과 브랜드 박람회</h1>
+    <p class="lead">성분을 고르고, 바코드를 만들고, 패키지를 입힌 학생 브랜드가 한 전시장에 모였습니다. 부스를 눌러 브랜드의 이야기와 제품 표시사항을 확인해 보세요.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <svg class="plan" id="plan" role="group" aria-label="전시장 평면도. 부스를 누르면 부스가 열립니다."></svg>
+</div></section>
+
 <main class="wrap">
-  <ol>
-    <li><b>Claude 계정 만들기·로그인</b><span><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>에서 가입하거나 로그인해요. 무료 계정이면 돼요.</span></li>
-    <li><b>교수님 초대 메일 수락</b><span>교수님이 보낸 초대 메일(영어로 와요)에서 ‘View invitation’을 누르고, 로그인한 뒤 ‘Accept and open’을 눌러요. 초대 메일은 다른 사람에게 전달하지 마세요.</span></li>
-    <li><b>아래 버튼으로 작성 공간 열기</b><span>초대를 수락하지 않으면 보기만 되고 작성은 안 돼요. 오른쪽 위에 ‘참가자 모드’가 보이면 준비 끝이에요.</span></li>
-    <li><b>개인정보 동의서 → 내 부스 만들기</b><span>동의서를 먼저 내야 부스를 저장할 수 있어요. ‘임시 저장’은 나와 교수님만 보고, ‘전시에 공개’를 눌러야 전시에 보여요.</span></li>
-  </ol>
-  <a class="go" href="https://claude.ai/artifact/MpZnPCLU4SEGTvxVkKCEnb" target="_blank" rel="noopener">참가자 작성 공간 열기</a>
-  <p class="note">동의하지 않는 학생은 같은 항목의 양식을 12주차까지 교수님께 직접 내면 같은 기준으로 평가받아요. 전시만 보고 싶다면 <a href="../">공개 전시장</a>으로 가세요.</p>
+  <p class="status" id="status">전시 정보를 불러오는 중입니다.</p>
+  <div class="tools">
+    <h2>전시 부스</h2>
+    <div class="seg" id="seg" role="group" aria-label="제품 분야">
+      <button aria-pressed="true" data-k="all">전체</button><button aria-pressed="false" data-k="hair">헤어관련</button><button aria-pressed="false" data-k="color">색조화장품</button><button aria-pressed="false" data-k="skin">스킨케어화장품</button><button aria-pressed="false" data-k="perfume">향수</button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="브랜드·제품·성분 검색" aria-label="브랜드, 제품, 성분 검색">
+  </div>
+  <div class="grid" id="grid"></div>
 </main>
+
+<footer><div class="wrap">
+  <b>안내</b>
+  <span>전시된 브랜드와 제품은 수업에서 만든 교육용 가상 브랜드이며 실제 판매 제품이 아닙니다. 바코드는 교육용 가상 바코드로 실제 GS1 상품식별코드가 아닙니다.</span>
+  <span>기능성화장품 표시는 수업용 가정입니다. 실제로 기능성화장품을 판매하려면 식품의약품안전처 심사를 받거나 보고서를 제출해야 합니다.</span>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dTitle"><div class="dhead"><span class="t" id="dTitle"></span><span class="act" id="dAct"></span></div><div id="dBody"></div></dialog>
+
+<script>window.BF_CONFIG={"url": "https://hzdzyzotizorsdrdlpri.supabase.co", "key": "sb_publishable_L7vq1b9hhq_B_7pJ6r_IcA_Jc57ypTE", "mode": "student", "studentUrl": "https://jhk-sunny0517.github.io/jh_mj/student/"};</script>
+<script>/* 참여 코드 방식 연결부: Supabase 함수(bf_*)를 박람회 페이지가 쓰던 db·user·assets 모양으로 바꿔 준다 */
+(function(){
+const CFG=window.BF_CONFIG||{};const MODE=CFG.mode||"student";
+const ready=!!(CFG.url&&/^https:\/\//.test(CFG.url)&&CFG.key&&!/여기에/.test(CFG.key));
+const SS=window.sessionStorage;const K_CODE="bf-code",K_AUTH="bf-auth";
+let code=SS.getItem(K_CODE)||null;let auth=null;try{auth=JSON.parse(SS.getItem(K_AUTH)||"null")}catch{}
+const ERR={denied:"권한이 없어요.",consent_required:"먼저 개인정보 동의서를 제출해 주세요.",locked:"마감되어 고칠 수 없어요.",too_large:"내용이 너무 커요. 이미지 수나 크기를 줄여 주세요.",owner_only:"교수님만 할 수 있어요.",
+  code_short:"코드는 8자 이상이어야 해요.",code_long:"코드는 24자 이하로 정해 주세요.",code_mix:"영문과 숫자를 섞어 주세요.",code_repeat:"같은 글자를 너무 많이 반복했어요.",code_easy:"1234·ABCD처럼 쉬운 줄이 들어 있어요.",code_digits:"숫자만 길게 이어진 코드(학번 등)는 쓸 수 없어요.",code_taken:"이미 다른 학생이 쓰는 코드예요.",not_found:"찾을 수 없어요."};
+const msgOf=e=>ERR[(e&&e.message)||""]||"연결하지 못했어요. 잠시 뒤 다시 해 보세요.";
+async function refresh(){
+  if(!auth||!auth.refresh_token)return false;
+  const r=await fetch(CFG.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:auth.refresh_token})});
+  if(!r.ok){auth=null;SS.removeItem(K_AUTH);return false}
+  const j=await r.json();auth={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};SS.setItem(K_AUTH,JSON.stringify(auth));return true;
+}
+async function rpc(fn,args,retry){
+  if(auth&&auth.exp&&auth.exp-Date.now()<60000)await refresh();
+  const h={apikey:CFG.key,"Content-Type":"application/json"};
+  if(auth&&auth.access_token)h.Authorization="Bearer "+auth.access_token;else if(/^eyJ/.test(CFG.key))h.Authorization="Bearer "+CFG.key;
+  const r=await fetch(CFG.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args||{})});
+  if(r.status===401&&auth&&!retry&&await refresh())return rpc(fn,args,true);
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}
+  if(!r.ok){const e=new Error((j&&j.message)||("http_"+r.status));e.status=r.status;throw e}
+  return j;
+}
+const snapOf=(id,d)=>({id,exists:d!==null&&d!==undefined,data:()=>d});
+const listeners=[];let pollT=null;
+function kick(){for(const l of listeners)l.run()}
+const db={
+  doc(path){const id=path.split("/").pop();return{
+    async get(){return snapOf(id,await rpc("bf_get",{p_code:code,p_path:path}))},
+    async set(data){await rpc("bf_write",{p_code:code,p_path:path,p_op:"set",p_data:data});kick()},
+    async update(data){await rpc("bf_write",{p_code:code,p_path:path,p_op:"update",p_data:data});kick()},
+    async delete(){await rpc("bf_write",{p_code:code,p_path:path,p_op:"delete",p_data:null});kick()}}},
+  collection(path){const get=async()=>{const l=await rpc("bf_list",{p_code:code,p_coll:path})||[];const docs=l.map(x=>snapOf(x.id,x.data));return{docs,empty:!docs.length,metadata:{fromCache:false}}};
+    return{get,onSnapshot(cb,err){const l={busy:false,async run(){if(l.busy)return;l.busy=true;try{cb(await get())}catch(e){err&&err(e)}finally{l.busy=false}}};listeners.push(l);l.run();
+      if(!pollT)pollT=setInterval(()=>{if(!document.hidden)kick()},30000);return()=>{listeners.splice(listeners.indexOf(l),1)}}}}
+};
+/* 팜플렛 이미지는 줄여서 데이터 안에 함께 저장 */
+function shrink(file,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",q))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("image"))};im.src=u})}
+const assets={async upload(file){let d=await shrink(file,1400,.78);if(d.length>420000)d=await shrink(file,1100,.66);if(d.length>420000)d=await shrink(file,900,.6);return{id:d}},async delete(){}};
+const blobCache=new Map();
+function blob(id){if(typeof id!=="string")return"";if(!id.startsWith("data:image/"))return"/_blob/"+id;if(blobCache.has(id))return blobCache.get(id);
+  try{const [h,b]=id.split(",");const bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);const u=URL.createObjectURL(new Blob([a],{type:(h.match(/data:([^;]+)/)||[])[1]||"image/jpeg"}));blobCache.set(id,u);return u}catch{return id}}
+/* 상단 버튼: 참여 코드 / 교수 로그인 */
+const $=s=>document.querySelector(s);
+function box(title,html){let d=$("#bfdlg");if(!d){d=document.createElement("dialog");d.id="bfdlg";d.setAttribute("aria-labelledby","bfT");document.body.appendChild(d)}
+  d.innerHTML=`<div class="dhead"><span class="t" id="bfT"></span><span class="act"><button class="btn sm" type="button" id="bfX">닫기</button></span></div><div class="ed" id="bfB"></div>`;$("#bfT").textContent=title;$("#bfB").innerHTML=html;$("#bfX").onclick=()=>d.close();if(!d.open)d.showModal();return d}
+function codeBox(){
+  const d=box("참여 코드 입력",`<p style="margin:0">교수님께 받은 참여 코드를 넣으면 내 부스를 만들고 고칠 수 있어요. 코드는 나만 쓰고 다른 사람에게 알려 주지 마세요.</p>
+   <label>참여 코드<input type="text" id="bfC" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="예: ABCDE-23456"></label>
+   <p class="note" style="margin:0">공용 컴퓨터라면 다 쓴 뒤 꼭 ‘나가기’를 눌러 주세요. 브라우저를 닫아도 코드는 지워져요.</p>
+   <div class="edbar"><span class="msg" id="bfM"></span><button class="btn acc" type="button" id="bfGo">들어가기</button></div>`);
+  const go=async()=>{const c=$("#bfC").value.trim();if(!c){$("#bfM").textContent="코드를 넣어 주세요.";return}$("#bfGo").disabled=true;$("#bfM").textContent="확인하는 중…";
+    try{const w=await rpc("bf_whoami",{p_code:c});if(w&&w.sid){SS.setItem(K_CODE,c);location.reload()}else{$("#bfM").textContent="맞는 코드가 아니에요. 다시 확인하거나 교수님께 문의해 주세요.";$("#bfGo").disabled=false}}
+    catch(e){$("#bfM").textContent=msgOf(e);$("#bfGo").disabled=false}};
+  $("#bfGo").onclick=go;$("#bfC").onkeydown=e=>{if(e.key==="Enter")go()};$("#bfC").focus();return d}
+function loginBox(){
+  box("교수 로그인",`<label>이메일<input type="email" id="bfE" autocomplete="username"></label><label>비밀번호<input type="password" id="bfP" autocomplete="current-password"></label>
+   <div class="edbar"><span class="msg" id="bfM"></span><button class="btn acc" type="button" id="bfGo">로그인</button></div>`);
+  const go=async()=>{$("#bfGo").disabled=true;$("#bfM").textContent="확인하는 중…";
+    try{const r=await fetch(CFG.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify({email:$("#bfE").value.trim(),password:$("#bfP").value})});
+      const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error("login");auth={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};SS.setItem(K_AUTH,JSON.stringify(auth));
+      const w=await rpc("bf_whoami",{p_code:null});if(!w||!w.owner){$("#bfM").textContent="로그인은 됐지만 관리자 계정으로 등록되지 않았어요(설정 안내 6단계).";$("#bfGo").disabled=false;return}location.reload()}
+    catch{$("#bfM").textContent="이메일이나 비밀번호가 맞지 않아요.";$("#bfGo").disabled=false}};
+  $("#bfGo").onclick=go;$("#bfP").onkeydown=e=>{if(e.key==="Enter")go()}}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function codeMgr(){
+  const d=box("참여 코드 관리",`<p class="note" style="margin:0">학생 한 명에 코드 하나씩 나눠 주세요. 이름 대신 ‘1번’처럼 교수님만 알아볼 표시를 적어 두면 돼요(학번은 넣지 마세요). 코드는 자동으로 만들거나 직접 정할 수 있어요. 직접 정할 때는 영문·숫자를 섞어 8자 이상, 학번·1234처럼 쉬운 코드는 막혀요.</p>
+   <fieldset><legend>코드 만들기</legend>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>여러 명 자동 생성<input type="number" id="bfN" min="1" max="80" value="1" style="width:90px"></label><button class="btn" type="button" id="bfAuto">자동 생성</button></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>표시(선택)<input type="text" id="bfL" maxlength="40" placeholder="예: 1번" style="width:120px"></label><label>직접 정할 코드<input type="text" id="bfOwn" maxlength="24" placeholder="예: ROSE27LAB" style="width:170px"></label><button class="btn" type="button" id="bfAdd">이 코드로 추가</button></div></fieldset>
+   <div class="edbar" style="justify-content:flex-start"><span class="msg" id="bfM"></span><button class="btn sm" type="button" id="bfCopy">코드표 복사</button><button class="btn sm" type="button" id="bfPrint">코드 쪽지 인쇄</button></div>
+   <div id="bfList" style="overflow:auto"></div>`);
+  let rows=[];const M=t=>$("#bfM").textContent=t;
+  const load=async()=>{try{rows=await rpc("bf_admin_students",{})||[]}catch(e){M(msgOf(e));return}
+    $("#bfList").innerHTML=rows.length?`<table class="lab"><thead><tr><th>표시</th><th>참여 코드</th><th>동의</th><th>부스</th><th>상태</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr data-i="${i}"><td><input type="text" value="${esc(r.label)}" maxlength="40" data-k="label" style="width:90px"></td><td><code style="font-size:15px;letter-spacing:.05em">${esc(r.code.replace(/^(.{5})(.+)$/,"$1-$2"))}</code></td><td>${r.consent?"○":"-"}</td><td>${r.booth?"○":"-"}</td><td>${r.revoked?"사용 중지":"사용 중"}</td><td style="white-space:nowrap"><button class="btn sm" type="button" data-a="save">표시 저장</button> <button class="btn sm" type="button" data-a="re">새 코드</button> <button class="btn sm" type="button" data-a="own">코드 직접 바꾸기</button> <button class="btn sm" type="button" data-a="rv">${r.revoked?"다시 사용":"사용 중지"}</button></td></tr>`).join("")}</tbody></table>`:'<p class="note">아직 만든 코드가 없어요.</p>'};
+  $("#bfAuto").onclick=async()=>{const n=Math.max(1,Math.min(80,parseInt($("#bfN").value,10)||1));M("만드는 중…");try{const start=rows.length;for(let i=0;i<n;i++)await rpc("bf_admin_add",{p_label:n>1?`${start+i+1}번`:($("#bfL").value.trim()||`${start+1}번`),p_code:null});M(`${n}개 만들었어요.`);load()}catch(e){M(msgOf(e))}};
+  $("#bfAdd").onclick=async()=>{const c=$("#bfOwn").value.trim();if(!c){M("직접 정할 코드를 적어 주세요.");return}try{await rpc("bf_admin_add",{p_label:$("#bfL").value.trim(),p_code:c});$("#bfOwn").value="";M("추가했어요.");load()}catch(e){M(msgOf(e))}};
+  $("#bfList").onclick=async e=>{const b=e.target.closest("button[data-a]");if(!b)return;const tr=b.closest("tr"),r=rows[+tr.dataset.i],a=b.dataset.a;
+    try{if(a==="save"){await rpc("bf_admin_update",{p_sid:r.id,p_label:tr.querySelector("[data-k=label]").value,p_revoked:r.revoked});M("저장했어요.")}
+      else if(a==="rv"){await rpc("bf_admin_update",{p_sid:r.id,p_label:r.label,p_revoked:!r.revoked});M(r.revoked?"다시 쓸 수 있게 했어요.":"이 코드로는 더 들어올 수 없어요.")}
+      else if(a==="re"){await rpc("bf_admin_set_code",{p_sid:r.id,p_code:null});M("새 코드를 만들었어요. 이전 코드는 더 쓸 수 없어요. 학생이 쓴 내용은 그대로예요.")}
+      else if(a==="own"){const td=b.parentElement;td.innerHTML=`<input type="text" maxlength="24" placeholder="새 코드" style="width:140px"> <button class="btn sm acc" type="button" data-a="ownOk">바꾸기</button>`;td.querySelector("input").focus();return}
+      else if(a==="ownOk"){await rpc("bf_admin_set_code",{p_sid:r.id,p_code:b.previousElementSibling.value.trim()});M("코드를 바꿨어요. 학생이 쓴 내용은 그대로예요.")}
+      load()}catch(err){M(msgOf(err))}};
+  $("#bfCopy").onclick=async()=>{const t="표시\t참여 코드\t상태\n"+rows.map(r=>`${r.label}\t${r.code.replace(/^(.{5})(.+)$/,"$1-$2")}\t${r.revoked?"사용 중지":"사용 중"}`).join("\n");try{await navigator.clipboard.writeText(t);M("복사했어요. 엑셀이나 채점표에 붙여 넣으세요.")}catch{M("복사하지 못했어요.")}};
+  $("#bfPrint").onclick=()=>{const url=CFG.studentUrl||"";const w=window.open("","_blank");if(!w){M("팝업이 막혔어요.");return}
+    w.document.write(`<!DOCTYPE html><meta charset="utf-8"><title>참여 코드 쪽지</title><style>body{font-family:sans-serif;margin:12mm}.c{display:inline-block;width:88mm;height:42mm;border:1px dashed #999;margin:2mm;padding:4mm;box-sizing:border-box;vertical-align:top;font-size:12px}.c b{display:block;font-size:22px;letter-spacing:.08em;margin:6px 0}</style>${rows.filter(r=>!r.revoked).map(r=>`<div class="c">${esc(r.label)} · 브랜드 박람회 참여 코드<b>${esc(r.code.replace(/^(.{5})(.+)$/,"$1-$2"))}</b>${esc(url)}<br>코드는 나만 쓰고 다른 사람에게 알려 주지 마세요.</div>`).join("")}<script>print()<\/script>`);w.document.close()};
+  load();return d}
+async function init(){
+  const who=$(".top .who");
+  if(!ready){return{u:{owner:false,editor:false,id:null},d:null,a:null}}
+  let w={sid:null,owner:false};try{w=await rpc("bf_whoami",{p_code:code})||w}catch(e){if(e.status===401&&auth){auth=null;SS.removeItem(K_AUTH)}}
+  if(code&&!w.sid){SS.removeItem(K_CODE);code=null}
+  const btn=(id,t,f,cls)=>{const b=document.createElement("button");b.className="btn sm"+(cls?" "+cls:"");b.id=id;b.type="button";b.textContent=t;b.onclick=f;who.insertBefore(b,who.children[1]||null);return b};
+  if(MODE==="teacher"){
+    if(w.owner){btn("bfOut","로그아웃",()=>{SS.removeItem(K_AUTH);location.reload()});btn("bfMgr","참여 코드 관리",codeMgr)}
+    else btn("bfIn","교수 로그인",loginBox,"acc");
+  }else{
+    if(w.sid)btn("bfOut","나가기",()=>{SS.removeItem(K_CODE);location.reload()});
+    else{btn("bfIn","참여 코드 입력",codeBox,"acc");if(/[?&]code=1/.test(location.search)||location.hash==="#code")setTimeout(codeBox,300)}
+  }
+  return{u:{owner:!!w.owner,editor:!!w.sid,id:w.sid||null},d:db,a:(w.sid||w.owner)?assets:null};
+}
+window.BFX={init,blob,ready,mode:MODE};
+})();
+</script>
+<script type="application/json" id="snap">{"savedAt": "2026.12.23", "booths": [{"id": "example-1", "cat": "hair", "createdAt": 1, "student": "가상 참가자 김서윤 (예시)", "brand": "ASPHALT SILK", "color": "#3a3b40", "concept": "출퇴근길 바람과 미세먼지, 고데기 열에 지친 도시의 머릿결을 위한 헤어 브랜드. 아스팔트처럼 거친 날에도 실크처럼 매끄럽게 정돈합니다.", "product": "스무스 헤어 세럼", "type": "두발용 제품류", "typeDetail": "헤어 세럼", "kind": "general", "funcType": "", "claim": "", "keys": [{"n": "다이메티콘", "p": "", "w": "모발 표면을 얇게 감싸 엉킴을 줄이고 매끄러운 사용감을 주기 위해 골랐어요.", "f": "실리콘 오일의 한 종류예요. 물에 녹지 않고 모발 표면에 얇은 막을 만들어 마찰을 줄여요."}, {"n": "아르간커넬오일", "p": "", "w": "건조한 모발 끝에 윤기와 부드러움을 더하려고 넣었어요.", "f": "아르간나무 열매의 씨앗(커넬)에서 얻은 식물성 오일이에요. 지방산이 많아 모발에 유연함과 윤기를 줘요."}, {"n": "무향 설계", "p": "", "w": "향료를 넣지 않아 다른 향 제품과 겹치지 않게 했어요. 그래서 알레르기 유발 성분 표시 대상도 없어요.", "f": "향료를 넣지 않은 설계예요. 착향제 속 알레르기 유발 성분 표시 대상이 생기지 않아요."}], "inci": "다이메티콘, 다이메티콘올, 카프릴릭/카프릭트라이글리세라이드, 아르간커넬오일, 동백나무씨오일, 토코페롤", "volume": "80mL", "expiry": "사용기한 2029.02.28까지", "mfg": "2026.03.02", "lot": "AS26C02", "seller": "화장품책임판매업자: (가상) 아스팔트실크\n화장품제조업자: (가상) 명지코스메틱랩", "cautions": "화장품 사용 시 또는 사용 후 직사광선에 의하여 사용부위가 붉은 반점, 부어오름 또는 가려움증 등의 이상 증상이나 부작용이 있는 경우에는 전문의 등과 상담할 것\n상처가 있는 부위 등에는 사용을 자제할 것\n어린이의 손이 닿지 않는 곳에 보관할 것\n직사광선을 피해서 보관할 것", "barcode": "200260100015", "price": 24000, "target": "매일 고데기나 드라이어를 쓰고 바람 많은 출퇴근길을 다니는 20대", "note": "예시 부스 · 헤어관련. 물이 없는 오일 제형이라 pH 기준 대상이 아니고, 모발 윤기·엉킴처럼 일반화장품 범위의 표현만 썼습니다.", "logo": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 fill=%22%2326272b%22/%3E%3Cpath d=%22M40 60 C90 90 150 30 200 60 M40 100 C90 130 150 70 200 100 M40 140 C90 170 150 110 200 140%22 fill=%22none%22 stroke=%22%23e9e4da%22 stroke-width=%227%22/%3E%3Ctext x=%22120%22 y=%22202%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22900%22 font-size=%2228%22 fill=%22%23e9e4da%22 text-anchor=%22middle%22%3EASPHALT SILK%3C/text%3E%3C/svg%3E", "package": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%233a3b40%22/%3E%3Crect x=%220%22 y=%22470%22 width=%22600%22 height=%22130%22 fill=%22%232c2d31%22/%3E%3Cellipse cx=%22300%22 cy=%22490%22 rx=%2290%22 ry=%2214%22 fill=%22%23000%22 opacity=%22.35%22/%3E%0A%3Crect x=%22290%22 y=%2260%22 width=%2220%22 height=%2260%22 fill=%22%23c9c4ba%22/%3E%3Crect x=%22250%22 y=%2260%22 width=%2260%22 height=%2218%22 rx=%224%22 fill=%22%23c9c4ba%22/%3E%3Crect x=%22262%22 y=%22118%22 width=%2276%22 height=%2262%22 rx=%228%22 fill=%22%231d1e21%22/%3E%0A%3Crect x=%22225%22 y=%22175%22 width=%22150%22 height=%22315%22 rx=%2222%22 fill=%22%23b8956a%22 opacity=%22.95%22/%3E%3Crect x=%22238%22 y=%22190%22 width=%2214%22 height=%22285%22 rx=%227%22 fill=%22%23fff%22 opacity=%22.25%22/%3E%0A%3Crect x=%22240%22 y=%22250%22 width=%22120%22 height=%22190%22 fill=%22%2326272b%22/%3E%3Ctext x=%22300%22 y=%22292%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22900%22 font-size=%2219%22 fill=%22%23e9e4da%22 text-anchor=%22middle%22%3EASPHALT%3C/text%3E%3Ctext x=%22300%22 y=%22316%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22900%22 font-size=%2219%22 fill=%22%23e9e4da%22 text-anchor=%22middle%22%3ESILK%3C/text%3E%3Ctext x=%22300%22 y=%22352%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22700%22 font-size=%2212%22 fill=%22%23e9e4da%22 text-anchor=%22middle%22%3ESMOOTH HAIR SERUM%3C/text%3E%3Ctext x=%22300%22 y=%22380%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-size=%2212%22 fill=%22%23e9e4da%22 text-anchor=%22middle%22%3E%EC%8A%A4%EB%AC%B4%EC%8A%A4 %ED%97%A4%EC%96%B4 %EC%84%B8%EB%9F%BC%3C/text%3E%3Ctext x=%22300%22 y=%22420%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-size=%2212%22 fill=%22%23e9e4da%22 text-anchor=%22middle%22%3E80mL%3C/text%3E%3C/svg%3E", "bg": "매일 고데기를 쓰는 친구들의 머리끝이 쉽게 푸석해지고, 바람 부는 출퇴근길에 머리가 엉키는 것을 자주 봤어요. 외출 전에 10초 만에 바를 수 있는 세럼이 필요하다고 생각했어요.", "purpose": "모발 끝의 푸석함과 엉킴을 정돈하고 윤기를 주기 위해, 씻어내지 않고 쓰는 헤어 세럼이에요.", "howto": "타월로 물기를 닦은 뒤나 스타일링을 마친 뒤, 1~2펌프를 손바닥에 펴서 모발 중간부터 끝까지 발라요. 두피에는 바르지 않아요.", "effect": "실리콘 오일이 모발 표면에 얇은 막을 만들어 엉킴을 줄이고 빗질을 부드럽게 해 줘요. 식물성 오일이 모발 끝에 윤기를 더해요.", "priceWhy": "(수업용 가정) 원료·용기·포장 원가를 약 6,000원으로 잡고 브랜드 운영비와 유통 마진을 더해 24,000원으로 정했어요. 80mL로 하루 1~2펌프면 두세 달 쓰는 양이라 한 달에 만 원이 안 되는 셈이에요. 대학생과 사회초년생이 부담 없이 다시 살 수 있는 가격대를 목표로 했어요.", "example": true, "updatedAt": 1}, {"id": "example-4", "cat": "color", "createdAt": 2, "student": "가상 참가자 정유나 (예시)", "brand": "CROSSWALK", "color": "#e0314f", "concept": "횡단보도 신호처럼 한눈에 들어오는 컬러. 도시의 빠른 하루 속에서 한 번에 바르고 바로 걷는 사람을 위한 색조 브랜드입니다.", "product": "시그널 립 글로스 01 레드 라이트", "type": "색조 화장용 제품류", "typeDetail": "립 글로스", "kind": "general", "funcType": "", "claim": "", "keys": [{"n": "폴리부텐", "p": "", "w": "입술에 광택 있는 막을 만들어 글로스 특유의 윤기를 내려고 베이스로 골랐어요.", "f": "끈적한 점성이 있는 합성 고분자예요. 입술 위에서 광택 있는 막을 만들고 오래 남아요."}, {"n": "적색산화철", "p": "", "w": "선명한 레드 컬러를 내는 착색제예요. 화장품 색소 고시에 있는 색소인지 확인하는 연습을 했어요.", "f": "철의 산화물로 된 무기 안료(CI 77491)예요. 빛과 열에 비교적 안정적이에요."}, {"n": "토코페롤", "p": "", "w": "오일 성분이 산패되지 않도록 돕는 산화방지 목적으로 넣었어요.", "f": "비타민 E의 한 형태예요. 오일 성분이 공기와 만나 산화되는 것을 늦춰요."}], "inci": "폴리부텐, 다이아이소스테아릴말레이트, 하이드로제네이티드폴리아이소부텐, 실리카다이메틸실릴레이트, 토코페롤, 적색산화철(CI 77491), 티타늄디옥사이드(CI 77891)", "volume": "4.5g", "expiry": "개봉 후 12개월 이내 사용", "mfg": "2026.04.10", "lot": "CW26D10", "seller": "화장품책임판매업자: (가상) 크로스워크\n화장품제조업자: (가상) 명지코스메틱랩", "cautions": "화장품 사용 시 또는 사용 후 직사광선에 의하여 사용부위가 붉은 반점, 부어오름 또는 가려움증 등의 이상 증상이나 부작용이 있는 경우에는 전문의 등과 상담할 것\n상처가 있는 부위 등에는 사용을 자제할 것\n어린이의 손이 닿지 않는 곳에 보관할 것\n직사광선을 피해서 보관할 것", "barcode": "200260100046", "price": 18000, "target": "출근 준비 시간이 짧아 한 가지 색으로 얼굴에 생기를 주고 싶은 20대 직장인", "note": "예시 부스 · 색조화장품. 개봉 후 사용기간을 표시했으므로 제조연월일을 함께 적었고, 착색제는 전성분 끝에 적었습니다(1% 이하 성분과 착색제는 순서 무관).", "logo": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 fill=%22%23ffffff%22/%3E%3Cg fill=%22%23111%22%3E%3Crect x=%2230%22 y=%2240%22 width=%2222%22 height=%22110%22/%3E%3Crect x=%2268%22 y=%2240%22 width=%2222%22 height=%22110%22/%3E%3Crect x=%22106%22 y=%2240%22 width=%2222%22 height=%22110%22/%3E%3Crect x=%22144%22 y=%2240%22 width=%2222%22 height=%22110%22/%3E%3Crect x=%22182%22 y=%2240%22 width=%2222%22 height=%22110%22/%3E%3C/g%3E%3Crect x=%2230%22 y=%2240%22 width=%2222%22 height=%22110%22 fill=%22%23e0314f%22/%3E%3Ctext x=%22120%22 y=%22200%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22900%22 font-size=%2230%22 fill=%22%23111%22 text-anchor=%22middle%22%3ECROSSWALK%3C/text%3E%3C/svg%3E", "package": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23f2f0ec%22/%3E%3Cg fill=%22%231a1a1a%22%3E%3Crect x=%220%22 y=%22470%22 width=%2270%22 height=%22130%22/%3E%3Crect x=%22120%22 y=%22470%22 width=%2270%22 height=%22130%22/%3E%3Crect x=%22240%22 y=%22470%22 width=%2270%22 height=%22130%22/%3E%3Crect x=%22360%22 y=%22470%22 width=%2270%22 height=%22130%22/%3E%3Crect x=%22480%22 y=%22470%22 width=%2270%22 height=%22130%22/%3E%3Crect x=%22600%22 y=%22470%22 width=%2270%22 height=%22130%22/%3E%3C/g%3E%0A%3Cg transform=%22rotate(-12 300 290)%22%3E%3Crect x=%22262%22 y=%2270%22 width=%2276%22 height=%22150%22 rx=%2210%22 fill=%22%231a1a1a%22/%3E%3Crect x=%22250%22 y=%22210%22 width=%22100%22 height=%22270%22 rx=%2214%22 fill=%22%23e0314f%22/%3E%3Crect x=%22262%22 y=%22222%22 width=%2212%22 height=%22245%22 rx=%226%22 fill=%22%23fff%22 opacity=%22.3%22/%3E%0A%3Crect x=%22266%22 y=%22270%22 width=%2268%22 height=%22160%22 fill=%22%23ffffff%22/%3E%3Ctext x=%22300%22 y=%22300%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22900%22 font-size=%2212%22 fill=%22%23111%22 text-anchor=%22middle%22%3ECROSSWALK%3C/text%3E%3Ctext x=%22300%22 y=%22330%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%23111%22 text-anchor=%22middle%22%3ESIGNAL%3C/text%3E%3Ctext x=%22300%22 y=%22346%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22700%22 font-size=%2211%22 fill=%22%23111%22 text-anchor=%22middle%22%3ELIP GLOSS%3C/text%3E%3Ctext x=%22300%22 y=%22380%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-size=%2211%22 fill=%22%23e0314f%22 text-anchor=%22middle%22%3E01 RED LIGHT%3C/text%3E%3Ctext x=%22300%22 y=%22410%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-size=%2211%22 fill=%22%23111%22 text-anchor=%22middle%22%3E4.5g%3C/text%3E%3C/g%3E%3C/svg%3E", "bg": "출근 준비 시간이 10분 남짓인 직장인 언니를 보면서, 거울을 오래 보지 않아도 한 번에 바를 수 있는 선명한 색이 필요하다고 느꼈어요.", "purpose": "입술에 색과 광택을 주는 색조 화장품이에요.", "howto": "입술 가운데부터 바깥쪽으로 바르고, 더 진하게 하고 싶으면 덧발라요. 쓴 뒤에는 뚜껑을 꼭 닫아요.", "effect": "한 번만 발라도 선명한 레드 색과 윤기가 나서 얼굴이 생기 있어 보여요. 오일 베이스라 바른 뒤 입술이 덜 건조하게 느껴져요.", "priceWhy": "(수업용 가정) 내용량이 4.5g으로 작아 원료비 비중은 낮고 용기·포장 원가가 큰 편이라, 원가를 약 4,000원으로 잡았어요. 타깃이 사회초년생이라 2만 원을 넘지 않는 18,000원으로 정했어요.", "example": true, "updatedAt": 2}, {"id": "example-2", "cat": "skin", "createdAt": 3, "student": "가상 참가자 이도현 (예시)", "brand": "LUMEN 0", "color": "#1f2a36", "concept": "밤늦게까지 켜진 도시의 조명 아래에서도 맑아 보이고 싶은 사람을 위한 톤 케어 브랜드. 불필요한 향과 색을 빼고, 기능 성분 하나에 집중합니다.", "product": "글로우 톤 세럼", "type": "기초화장용 제품류", "typeDetail": "에센스", "kind": "functional", "funcType": "미백", "claim": "피부의 미백에 도움을 줍니다", "keys": [{"n": "나이아신아마이드", "p": "4%", "w": "식약처가 고시한 미백 기능성 성분이고, 고시 함량 범위(2~5%) 안에서 정했어요. 그래서 수업에서는 ‘보고’ 대상 기능성화장품으로 가정했어요.", "f": "비타민 B3의 한 형태예요. 물에 잘 녹아 수성 세럼에 넣기 쉽고, 식약처 고시 미백 기능성 성분이에요(2~5%)."}, {"n": "소듐하이알루로네이트", "p": "", "w": "가벼운 세럼 제형에서도 보습감을 주기 위해 넣었어요.", "f": "히알루론산의 나트륨염이에요. 수분을 붙잡아 두는 성질이 있는 보습 성분이에요."}, {"n": "판테놀", "p": "", "w": "자극을 줄이고 피부 컨디션을 정돈하는 보조 성분으로 골랐어요.", "f": "몸 안에서 비타민 B5로 바뀌는 성분이에요. 보습과 피부 컨디션 정돈에 쓰여요."}], "inci": "정제수, 부틸렌글라이콜, 나이아신아마이드, 글리세린, 프로판다이올, 1,2-헥산다이올, 판테놀, 하이드록시에틸셀룰로오스, 소듐하이알루로네이트, 알란토인, 카보머, 트로메타민, 다이소듐이디티에이, 에틸헥실글리세린", "volume": "30mL", "expiry": "개봉 후 12개월 이내 사용", "mfg": "2026.05.20", "lot": "LM26B07", "seller": "화장품책임판매업자: (가상) 루멘제로\n화장품제조업자: (가상) 명지코스메틱랩", "cautions": "화장품 사용 시 또는 사용 후 직사광선에 의하여 사용부위가 붉은 반점, 부어오름 또는 가려움증 등의 이상 증상이나 부작용이 있는 경우에는 전문의 등과 상담할 것\n상처가 있는 부위 등에는 사용을 자제할 것\n어린이의 손이 닿지 않는 곳에 보관할 것\n직사광선을 피해서 보관할 것", "barcode": "200260100022", "price": 38000, "target": "피부 톤이 칙칙해 보여 고민인 20대, 향이 없는 제품을 찾는 사람", "note": "예시 부스 · 스킨케어. 기능성화장품(미백)은 수업용 가정입니다. 실제 판매하려면 식약처에 기능성화장품 보고서를 제출해야 합니다(고시 성분·함량 범위 안이라 심사 대신 보고 대상). 개봉 후 사용기간을 표시했으므로 제조연월일을 함께 적었습니다.", "logo": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 fill=%22%23121417%22/%3E%3Ccircle cx=%22120%22 cy=%22104%22 r=%2254%22 fill=%22none%22 stroke=%22%239ee7ff%22 stroke-width=%2210%22/%3E%3Ccircle cx=%22120%22 cy=%22104%22 r=%2218%22 fill=%22%23ffffff%22/%3E%3Ctext x=%22120%22 y=%22200%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22900%22 font-size=%2234%22 fill=%22%23ffffff%22 text-anchor=%22middle%22%3ELUMEN 0%3C/text%3E%3C/svg%3E", "package": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%231c2026%22/%3E%3Ccircle cx=%22300%22 cy=%22250%22 r=%22190%22 fill=%22%239ee7ff%22 opacity=%22.12%22/%3E%3Crect x=%220%22 y=%22470%22 width=%22600%22 height=%22130%22 fill=%22%2314171b%22/%3E%3Cellipse cx=%22300%22 cy=%22490%22 rx=%22110%22 ry=%2216%22 fill=%22%23000%22 opacity=%22.4%22/%3E%0A%3Crect x=%22268%22 y=%2270%22 width=%2264%22 height=%2270%22 rx=%2230%22 fill=%22%23e9edf0%22/%3E%3Crect x=%22256%22 y=%22132%22 width=%2288%22 height=%2256%22 rx=%226%22 fill=%22%23c9ced3%22/%3E%0A%3Crect x=%22200%22 y=%22180%22 width=%22200%22 height=%22310%22 rx=%2226%22 fill=%22%232b313a%22/%3E%3Crect x=%22214%22 y=%22196%22 width=%2218%22 height=%22270%22 rx=%229%22 fill=%22%23ffffff%22 opacity=%22.12%22/%3E%0A%3Crect x=%22222%22 y=%22250%22 width=%22156%22 height=%22190%22 fill=%22%23f6f8fa%22/%3E%3Ctext x=%22300%22 y=%22292%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22900%22 font-size=%2226%22 fill=%22%23121417%22 text-anchor=%22middle%22%3ELUMEN 0%3C/text%3E%3Ctext x=%22300%22 y=%22322%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22700%22 font-size=%2214%22 fill=%22%23121417%22 text-anchor=%22middle%22%3EGLOW TONE SERUM%3C/text%3E%0A%3Crect x=%22240%22 y=%22344%22 width=%22120%22 height=%2230%22 fill=%22%23121417%22/%3E%3Ctext x=%22300%22 y=%22365%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22700%22 font-size=%2215%22 fill=%22%23fff%22 text-anchor=%22middle%22%3E%EA%B8%B0%EB%8A%A5%EC%84%B1%ED%99%94%EC%9E%A5%ED%92%88%3C/text%3E%3Ctext x=%22300%22 y=%22400%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-size=%2212%22 fill=%22%23333%22 text-anchor=%22middle%22%3E%ED%94%BC%EB%B6%80%EC%9D%98 %EB%AF%B8%EB%B0%B1%EC%97%90 %EB%8F%84%EC%9B%80%3C/text%3E%3Ctext x=%22300%22 y=%22422%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-size=%2212%22 fill=%22%23333%22 text-anchor=%22middle%22%3E30mL%3C/text%3E%3C/svg%3E", "bg": "밤늦게 과제와 아르바이트를 하고 나면 피부 톤이 칙칙해 보인다는 이야기를 친구들에게서 자주 들었어요. 향이 없는 제품을 찾는 친구도 많았어요.", "purpose": "피부 톤 관리를 위한 미백 기능성 에센스예요(수업용 가정).", "howto": "세안하고 토너를 바른 다음, 2~3방울을 얼굴 전체에 펴 바르고 가볍게 두드려 흡수시켜요. 낮에는 자외선 차단제를 함께 써요.", "effect": "피부의 미백에 도움을 줍니다. 함께 넣은 보습 성분 덕분에 바른 뒤 피부가 촉촉하게 느껴져요.", "priceWhy": "(수업용 가정) 기능성 원료와 보고 절차 비용을 고려해 원가를 약 9,000원으로 잡았어요. 30mL로 아침저녁 쓰면 약 두 달 쓰는 양이라 한 달 2만 원 이하가 되도록 38,000원으로 정했어요.", "example": true, "updatedAt": 3}, {"id": "example-3", "cat": "perfume", "createdAt": 4, "student": "가상 참가자 박하린 (예시)", "brand": "ROOFTOP BLEND", "color": "#a8452f", "concept": "옥상 정원처럼, 도시 한가운데서 나만의 쉼을 고르는 향수 브랜드. 매장에서 맞춤형화장품조제관리사와 상담해 세 가지 향 베이스의 비율을 그날의 기분에 맞춰 블렌딩합니다.", "product": "마이 블렌드 오 드 퍼퓸", "type": "방향용 제품류", "typeDetail": "향수", "kind": "custom", "funcType": "", "claim": "", "keys": [{"n": "향 베이스 3종(시트러스·라벤더·우디)", "p": "", "w": "고객이 비율을 고르는 것이 맞춤 포인트예요. 조제관리사가 완제품 향 베이스끼리 혼합하는 방식으로 설계했어요.", "f": "완제품 향 베이스예요. 시트러스는 가볍고 빨리 날아가는 첫 향, 라벤더는 중간 향, 우디는 오래 남는 마지막 향 역할을 해요."}, {"n": "에탄올", "p": "", "w": "향을 녹이고 피부에 뿌렸을 때 빠르게 퍼지도록 하는 용제로 골랐어요.", "f": "휘발성이 높은 알코올 용제예요. 향료를 녹이고, 뿌린 뒤 빠르게 날아가 향을 퍼뜨려요."}, {"n": "리날룰·리모넨·시트로넬올", "p": "", "w": "향료에 들어 있는 알레르기 유발 성분이에요. 씻어내지 않는 제품에서 0.001%를 넘어 ‘향료’ 뒤에 성분명을 따로 적었어요.", "f": "향료 속에 들어 있는 향 성분이에요. 사람에 따라 접촉 알레르기를 일으킬 수 있어 기준을 넘으면 성분명을 표시해야 해요."}], "inci": "에탄올, 향료, 정제수, 다이프로필렌글라이콜, 리날룰, 리모넨, 시트로넬올", "volume": "30mL", "expiry": "사용기한 2027.06.07까지 (혼합에 쓴 향 베이스의 사용기한보다 짧게 정함)", "mfg": "혼합일 2026.06.08", "lot": "RB260608-03", "seller": "맞춤형화장품판매업자: (가상) 루프탑블렌드 성수점\n조제: 맞춤형화장품조제관리사 (가상)", "cautions": "화장품 사용 시 또는 사용 후 직사광선에 의하여 사용부위가 붉은 반점, 부어오름 또는 가려움증 등의 이상 증상이나 부작용이 있는 경우에는 전문의 등과 상담할 것\n상처가 있는 부위 등에는 사용을 자제할 것\n어린이의 손이 닿지 않는 곳에 보관할 것\n직사광선을 피해서 보관할 것", "barcode": "200260100039", "price": 45000, "target": "향을 직접 고르고 싶은 20대, 나만의 향을 선물하고 싶은 사람", "note": "예시 부스 · 향수. 맞춤형화장품은 맞춤형화장품조제관리사가 혼합·소분하므로 제조연월일 대신 혼합·소분일을 적고, 맞춤형화장품판매업자를 표시했습니다.", "logo": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 fill=%22%23c8553d%22/%3E%3Cpath d=%22M30 120 H62 V82 H88 V104 H112 V60 H140 V96 H164 V74 H186 V120 H210%22 fill=%22none%22 stroke=%22%23fff3e6%22 stroke-width=%227%22/%3E%3Ctext x=%22120%22 y=%22168%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22900%22 font-size=%2230%22 fill=%22%23fff3e6%22 text-anchor=%22middle%22%3EROOFTOP%3C/text%3E%3Ctext x=%22120%22 y=%22200%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22700%22 font-size=%2222%22 fill=%22%23fff3e6%22 text-anchor=%22middle%22%3EBLEND%3C/text%3E%3C/svg%3E", "package": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23f3e6d8%22/%3E%3Cpath d=%22M0 420 H90 V330 H150 V380 H220 V300 H300 V360 H360 V320 H430 V390 H520 V350 H600 V600 H0Z%22 fill=%22%23e2cdb8%22/%3E%3Cellipse cx=%22300%22 cy=%22492%22 rx=%22130%22 ry=%2216%22 fill=%22%23000%22 opacity=%22.15%22/%3E%0A%3Crect x=%22265%22 y=%22110%22 width=%2270%22 height=%2270%22 rx=%226%22 fill=%22%232b1d17%22/%3E%3Crect x=%22282%22 y=%22170%22 width=%2236%22 height=%2240%22 fill=%22%23cfa77a%22/%3E%0A%3Crect x=%22180%22 y=%22205%22 width=%22240%22 height=%22285%22 rx=%2230%22 fill=%22%23e8b98a%22 opacity=%22.85%22/%3E%3Crect x=%22198%22 y=%22222%22 width=%2216%22 height=%22250%22 rx=%228%22 fill=%22%23fff%22 opacity=%22.35%22/%3E%0A%3Crect x=%22225%22 y=%22270%22 width=%22150%22 height=%22160%22 fill=%22%23c8553d%22/%3E%3Ctext x=%22300%22 y=%22306%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22900%22 font-size=%2222%22 fill=%22%23fff3e6%22 text-anchor=%22middle%22%3EROOFTOP%3C/text%3E%3Ctext x=%22300%22 y=%22330%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22700%22 font-size=%2215%22 fill=%22%23fff3e6%22 text-anchor=%22middle%22%3EBLEND%3C/text%3E%3Ctext x=%22300%22 y=%22360%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22700%22 font-size=%2212%22 fill=%22%23fff3e6%22 text-anchor=%22middle%22%3EMY BLEND EAU DE PARFUM%3C/text%3E%0A%3Crect x=%22246%22 y=%22374%22 width=%22108%22 height=%2224%22 fill=%22%23fff3e6%22/%3E%3Ctext x=%22300%22 y=%22391%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-weight=%22700%22 font-size=%2212%22 fill=%22%23c8553d%22 text-anchor=%22middle%22%3E%EB%A7%9E%EC%B6%A4%ED%98%95%ED%99%94%EC%9E%A5%ED%92%88%3C/text%3E%3Ctext x=%22300%22 y=%22418%22 font-family=%22Arial,Helvetica,'Apple SD Gothic Neo','Malgun Gothic',sans-serif%22 font-size=%2211%22 fill=%22%23fff3e6%22 text-anchor=%22middle%22%3E30mL %C2%B7 %ED%98%BC%ED%95%A9%EC%9D%BC 2026.06.08%3C/text%3E%3C/svg%3E", "bg": "같은 향수도 날씨와 기분에 따라 다르게 느껴진다는 경험에서 시작했어요. 향을 고르는 과정 자체를 즐길 수 있는 향수를 만들고 싶었어요.", "purpose": "고객이 상담하며 고른 비율로 혼합한 맞춤형 향수(방향용 제품)예요.", "howto": "손목이나 귀 뒤처럼 피부에서 15~20cm 떨어져 1~2번 뿌려요. 상처가 있는 부위에는 뿌리지 않아요.", "effect": "직접 고른 향을 은은하게 즐길 수 있어요. 시트러스 향은 먼저 퍼지고, 우디 향은 오래 남아요.", "priceWhy": "(수업용 가정) 향 베이스 원가에 맞춤형화장품조제관리사의 상담·조제 시간이 더해지므로 일반 향수보다 높게 잡았어요. 같은 30mL 기성 향수보다 비싼 대신 ‘나만의 향’과 상담 경험을 가격에 담아 45,000원으로 정했어요.", "example": true, "updatedAt": 4}]}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const imgOk=u=>typeof u==="string"&&(u.startsWith("data:image/")||u.startsWith("/_blob/")||u.startsWith("https://"));
+const KIND={general:"일반화장품",functional:"기능성화장품",custom:"맞춤형화장품"};
+const CATS={hair:"헤어관련",color:"색조화장품",skin:"스킨케어화장품",perfume:"향수"};
+const catFrom=t=>/두발/.test(t||"")?"hair":/색조|눈 화장|손발톱/.test(t||"")?"color":/방향/.test(t||"")?"perfume":"skin";
+const catOf=b=>CATS[b.cat]?b.cat:catFrom(b.type);
+const TYPES=["기초화장용 제품류","색조 화장용 제품류","눈 화장용 제품류","인체 세정용 제품류","두발용 제품류","두발 염색용 제품류","목욕용 제품류","손발톱용 제품류","방향용 제품류","면도용 제품류","체취 방지용 제품류","체모 제거용 제품류","영유아용 제품류"];
+const FUNCS=["미백","주름 개선","자외선 차단","모발 색상 변화(염모·탈색)","체모 제거","탈모 증상 완화","여드름성 피부 완화(인체 세정용)","피부장벽 기능 회복(가려움 개선)","튼살로 인한 붉은 선 완화"];
+const CAUT="화장품 사용 시 또는 사용 후 직사광선에 의하여 사용부위가 붉은 반점, 부어오름 또는 가려움증 등의 이상 증상이나 부작용이 있는 경우에는 전문의 등과 상담할 것\n상처가 있는 부위 등에는 사용을 자제할 것\n어린이의 손이 닿지 않는 곳에 보관할 것\n직사광선을 피해서 보관할 것";
+let SNAP={booths:[]};try{SNAP=JSON.parse($("#snap").textContent)}catch{}
+let booths=SNAP.booths||[];let filter="all",query="";
+const me={id:null,owner:false,editor:false};let db=null,live=false,assets=null;const media={};
+
+/* ---------- barcode (EAN-13, 교육용) ---------- */
+const L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+const R=L.map(c=>[...c].map(b=>b==="0"?"1":"0").join(""));const G=R.map(c=>[...c].reverse().join(""));
+const PAR=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+const check=d12=>{let s=0;for(let i=0;i<12;i++)s+=(+d12[i])*(i%2?3:1);return (10-s%10)%10};
+function barcode(raw){
+  const d=String(raw||"").replace(/\D/g,"").slice(0,12);if(d.length!==12)return "";
+  const all=d+check(d);let bits="101";const p=PAR[+all[0]];
+  for(let i=1;i<=6;i++)bits+=(p[i-1]==="L"?L:G)[+all[i]];bits+="01010";
+  for(let i=7;i<=12;i++)bits+=R[+all[i]];bits+="101";
+  const m=2,q=11*m,w=bits.length*m+q*2,h=70;let r="";
+  [...bits].forEach((b,i)=>{if(b==="1"){const guard=i<3||(i>=45&&i<50)||i>=92;r+=`<rect x="${q+i*m}" y="0" width="${m}" height="${guard?h+8:h}"/>`}});
+  const tx=(s,x)=>`<text x="${x}" y="${h+20}" font-size="15" font-family="Arial,sans-serif" text-anchor="middle">${s}</text>`;
+  let t=tx(all[0],q-8);for(let i=1;i<=6;i++)t+=tx(all[i],q+(3+(i-1)*7+3.5)*m);for(let i=7;i<=12;i++)t+=tx(all[i],q+(50+(i-7)*7+3.5)*m);
+  return `<svg viewBox="0 0 ${w} ${h+26}" role="img" aria-label="교육용 가상 바코드 ${all}"><g fill="#111">${r}</g>${t}</svg>`;
+}
+
+/* ---------- render ---------- */
+const kindOf=b=>KIND[b.kind]?b.kind:"general";
+const no=i=>"B-"+String(i+1).padStart(2,"0");
+const won=n=>Number.isFinite(+n)&&String(n)!==""?(+n).toLocaleString("ko-KR")+"원":"가격 미정";
+const logo=b=>imgOk(media[b.id]?.logo)?media[b.id].logo:(imgOk(b.logo)?b.logo:null);
+const pack=b=>imgOk(media[b.id]?.package)?media[b.id].package:(imgOk(b.package)?b.package:null);
+function sorted(){return [...booths].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))}
+function visible(){const q=query.trim().toLowerCase();return sorted().map((b,i)=>({b,i})).filter(({b})=>(filter==="all"||catOf(b)===filter)&&(!q||[b.brand,b.product,CATS[catOf(b)],b.concept,b.inci,b.student,...(b.keys||[]).map(k=>k.n),b.purpose,b.effect].join(" ").toLowerCase().includes(q)))}
+function render(){
+  const all=sorted();const cnt=k=>all.filter(b=>catOf(b)===k).length;
+  $("#stats").innerHTML=[[all.length,"전시 부스"],...Object.entries(CATS).map(([k,v])=>[cnt(k),v])].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+  drawPlan(all);
+  const v=visible();
+  $("#grid").innerHTML=v.length?v.map(({b,i})=>{const k=kindOf(b),lg=logo(b),pk=pack(b);return `<button class="card" data-id="${esc(b.id)}">
+    <div class="vis" style="background:${esc(safeColor(b.color))}">${pk?`<img src="${esc(pk)}" alt="${esc(b.product)} 패키지">`:`<span style="color:#fff;font-weight:900;font-size:22px;padding:16px;text-align:center">${esc(b.brand||"브랜드")}</span>`}<span class="no">${no(i)}</span>${b.example?'<span class="ex">예시</span>':""}</div>
+    <div class="tx"><div class="br">${lg?`<img src="${esc(lg)}" alt="">`:""}<b>${esc(b.brand||"이름 없는 브랜드")}</b></div>
+    <span class="pd">${esc(b.product||"")}${b.typeDetail?" · "+esc(b.typeDetail):""}</span>
+    <div class="chips"><span class="chip">${CATS[catOf(b)]}</span><span class="chip ${k==="functional"?"f":k==="custom"?"c":""}">${KIND[k]}${k==="functional"&&b.funcType?" · "+esc(b.funcType):""}</span><span class="chip">${esc(won(b.price))}</span>${b.pamphletAt&&me.owner?'<span class="chip p">팜플렛 제출</span>':""}</div></div></button>`}).join(""):`<div class="empty">${all.length?"조건에 맞는 부스가 없습니다.":"아직 등록된 부스가 없습니다."}</div>`;
+}
+function safeColor(c){return /^#[0-9a-fA-F]{6}$/.test(c||"")?c:"#3a3a3d"}
+function drawPlan(all){
+  const svg=$("#plan");const n=Math.max(all.length,6),cols=n<=8?4:n<=15?5:6,rows=Math.ceil(n/cols);
+  const W=640,pad=28,gap=14,bw=(W-pad*2-gap*(cols-1))/cols,bh=bw*.72,top=56,H=top+rows*(bh+gap)+70;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="var(--hall)"/>`;
+  for(let x=0;x<W;x+=32)s+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="currentColor" stroke-opacity=".06"/>`;
+  s+=`<text x="${pad}" y="34" font-size="15" font-weight="800" fill="var(--ink)">HALL 1 · 전시장 평면도</text><text x="${W-pad}" y="34" font-size="13" fill="var(--mute)" text-anchor="end">부스 ${all.length}개</text>`;
+  for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols),x=pad+c*(bw+gap),y=top+r*(bh+gap),b=all[i];
+    if(b){s+=`<g class="bth" tabindex="0" role="button" data-id="${esc(b.id)}" aria-label="${esc(no(i)+" "+(b.brand||"부스"))}"><rect class="b" x="${x}" y="${y}" width="${bw}" height="${bh}" fill="${esc(safeColor(b.color))}"/><rect x="${x}" y="${y}" width="${bw}" height="6" fill="var(--acc)"/><text x="${x+10}" y="${y+26}" font-size="12" font-weight="800" fill="#fff" fill-opacity=".8">${no(i)}</text><text x="${x+10}" y="${y+bh-12}" font-size="${bw<100?12:14}" font-weight="900" fill="#fff">${esc(clip(b.brand||"부스",bw<100?7:11))}</text></g>`}
+    else s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="none" stroke="var(--mute)" stroke-dasharray="5 5" stroke-opacity=".6"/><text x="${x+bw/2}" y="${y+bh/2+5}" font-size="12" fill="var(--mute)" text-anchor="middle">빈 부스</text>`}
+  const ey=H-44;s+=`<rect x="${W/2-70}" y="${ey}" width="140" height="30" fill="var(--acc)"/><text x="${W/2}" y="${ey+20}" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">입구 ENTRANCE</text>`;
+  svg.innerHTML=s;
+}
+const clip=(s,n)=>[...s].length>n?[...s].slice(0,n-1).join("")+"…":s;
+
+/* ---------- booth view ---------- */
+const dlg=$("#dlg");
+function canEdit(b){return !!b&&live&&(me.owner||(me.id&&b.id===me.id))}
+function openBooth(id){
+  const all=sorted(),i=all.findIndex(b=>b.id===id),b=all[i];if(!b)return;
+  const k=kindOf(b),lg=logo(b),pk=pack(b);
+  $("#dTitle").textContent=no(i)+" · "+(b.brand||"부스");
+  $("#dAct").innerHTML=(canEdit(b)?'<button class="btn sm acc" id="edB">부스 수정</button>':"")+'<button class="btn sm" id="clB">닫기</button>';
+  const keys=(b.keys||[]).filter(x=>x&&x.n);
+  const cauts=String(b.cautions||"").split("\n").map(s=>s.trim()).filter(Boolean);
+  const isC=k==="custom";
+  $("#dBody").innerHTML=`<div class="band" style="background:${esc(safeColor(b.color))}">
+    <div class="logo">${lg?`<img src="${esc(lg)}" alt="${esc(b.brand)} 로고">`:`<b style="color:#111">${esc((b.brand||"?").slice(0,2))}</b>`}</div>
+    <div><h3>${esc(b.brand||"이름 없는 브랜드")}</h3><p>${esc(b.concept||"")}</p><div class="stu">${b.example?"예시 부스 · "+esc(b.student||""):(b.pubName?"참가자 "+esc(b.pubName):"참가자 부스")}</div></div></div>
+  <div class="dbody"><div>
+    <div class="pkg">${pk?`<img src="${esc(pk)}" alt="${esc(b.product)} 패키지 디자인">`:'<span class="note">패키지 이미지 준비 중</span>'}</div>
+    <div class="price"><span>${esc(b.product||"")}${b.volume?" · "+esc(b.volume):""}</span><b>${esc(won(b.price))}</b></div>
+    <div class="sec"><h4>타깃 고객</h4><p>${esc(b.target||"-")}</p></div>
+    ${b.priceWhy?`<div class="sec"><h4>가격 책정 근거</h4><p style="white-space:pre-wrap">${esc(b.priceWhy)}</p></div>`:""}
+    <div class="bc">${barcode(b.barcode)||'<span class="note">바코드 번호 12자리를 입력하면 표시됩니다.</span>'}<small>교육용 가상 바코드 · 실제 GS1 상품식별코드가 아님</small></div>
+  </div><div>
+    <div class="sec"><h4>제품</h4><p><b style="font-size:20px">${esc(b.product||"-")}</b><br>${CATS[catOf(b)]} · ${esc(b.type||"")}${b.typeDetail?" · "+esc(b.typeDetail):""}</p></div>
+    <div class="sec"><h4>제품 구분 · 기능성 여부</h4><div class="kind"><span class="big ${k==="functional"?"f":""}">${KIND[k]}</span>${k==="functional"?`<span>${esc(b.funcType||"유형 미입력")}</span>`:`<span class="note" style="margin:0">기능성화장품 아님</span>`}</div>${b.claim?`<p class="note">표시 효능·효과: ${esc(b.claim)}</p>`:""}</div>
+    ${(b.bg||b.purpose||b.howto||b.effect)?`<div class="sec"><h4>제품 이야기</h4><div class="story">${[["bg","제작 배경"],["purpose","사용 목적"],["howto","사용 방법"],["effect","기대효과"]].filter(([k])=>b[k]).map(([k,l])=>`<div><b>${l}</b><p>${esc(b[k])}</p></div>`).join("")}</div></div>`:""}
+    <div class="sec"><h4>핵심 성분 · 특성 · 선택 이유</h4><ul class="keys">${keys.length?keys.map(x=>`<li><b>${esc(x.n)}</b>${x.p?`<em>${esc(x.p)}</em>`:""}${x.f?`<span><i>특성</i>${esc(x.f)}</span>`:""}${x.w?`<span><i>선택 이유</i>${esc(x.w)}</span>`:""}</li>`).join(""):"<li>입력 전</li>"}</ul></div>
+    <div class="sec"><h4>전성분</h4><div class="inci">${esc(b.inci||"입력 전")}</div></div>
+    <div class="sec"><h4>표시사항</h4><table class="lab"><tbody>
+      <tr><th>내용량</th><td>${esc(b.volume||"-")}</td></tr>
+      <tr><th>사용기한 또는 개봉 후 사용기간</th><td>${esc(b.expiry||"-")}</td></tr>
+      <tr><th>${isC?"혼합·소분일":"제조연월일"}</th><td>${esc(b.mfg||"-")}</td></tr>
+      <tr><th>제조번호</th><td>${esc(b.lot||"-")}</td></tr>
+      <tr><th>영업자</th><td style="white-space:pre-line">${esc(b.seller||"-")}</td></tr>
+    </tbody></table></div>
+    <div class="sec"><h4>사용할 때의 주의사항</h4>${cauts.length?`<ol class="caut">${cauts.map(c=>`<li>${esc(c)}</li>`).join("")}</ol>`:"<p>입력 전</p>"}</div>
+    ${b.note?`<p class="note">${esc(b.note)}</p>`:""}
+  </div></div><div class="pamw">${pamBlock(b)}</div>`;
+  $("#dBody").scrollTop=0;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+  $("#clB").onclick=()=>dlg.close();
+  if($("#edB"))$("#edB").onclick=()=>openEditor(b.id);
+  if($("#pamB"))$("#pamB").onclick=()=>submitPam(b.id);
+  if(/^[A-Za-z0-9-]+$/.test(b.id))history.replaceState(null,"","#booth-"+b.id);
+}
+dlg.addEventListener("close",()=>{if(location.hash&&location.hash!=="#teacher")history.replaceState(null,"",location.pathname+location.search)});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- editor ---------- */
+let draft=null,newImg={};
+function blank(){return {student:"",brand:"",concept:"",color:"#2b2d31",product:"",type:"기초화장용 제품류",typeDetail:"",kind:"general",funcType:"",claim:"",bg:"",purpose:"",howto:"",effect:"",keys:[{n:"",p:"",f:"",w:""}],inci:"",volume:"",expiry:"",mfg:"",lot:"",seller:"",cautions:CAUT,barcode:"200"+String(Math.floor(Math.random()*1e9)).padStart(9,"0"),price:"",target:""}}
+const FORMK=["cat","brand","concept","color","product","type","typeDetail","kind","funcType","claim","bg","purpose","howto","effect","inci","volume","expiry","mfg","lot","seller","cautions","barcode","price","priceWhy","target"];
+const pickForm=d=>{const o={};for(const k of FORMK)o[k]=d[k]??"";o.keys=(d.keys||[]).map(k=>({n:k.n||"",p:k.p||"",f:k.f||"",w:k.w||""}));return o};
+function lsGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch{return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+function lsDel(k){try{localStorage.removeItem(k)}catch{}}
+const canTemp=(id,b)=>id===me.id||(me.owner&&(!b||b.example));
+let lsT=0;
+async function openEditor(id){
+  const b=booths.find(x=>x.id===id);let base=b?JSON.parse(JSON.stringify(b)):Object.assign(blank(),{id});const imgs={};let srcNote="",srv=null;
+  if(db&&canTemp(id,b)){try{const s=await db.doc("drafts/"+id).get();if(s.exists)srv=s.data()}catch{}}
+  if(srv&&srv.form&&(srv.savedAt||0)>(b?.updatedAt||0)){Object.assign(base,srv.form);srcNote=`임시 저장본(${kst(srv.savedAt)})을 불러왔어요. 아직 전시에는 보이지 않아요.`;try{const m=await db.collection(`drafts/${id}/media`).get();m.docs.forEach(x=>{if(x.exists&&imgOk(x.data().src))imgs[x.id]=x.data().src})}catch{}}
+  const loc=lsGet("bf-booth-"+id);
+  if(loc&&loc.form&&(loc.at||0)>Math.max(srv?.savedAt||0,b?.updatedAt||0)){Object.assign(base,loc.form);srcNote="저장하지 않고 닫았던 내용을 이 기기에서 되살렸어요. 필요하면 임시 저장을 눌러 주세요."}
+  let ai={};if(db&&canTemp(id,b)){try{const s=await db.doc("ailog/"+id).get();if(s.exists)ai=s.data()}catch{}}
+  if(loc&&loc.ai&&(loc.at||0)>(ai.savedAt||0))ai=Object.assign({},ai,loc.ai);
+  draft=base;if(!draft.keys||!draft.keys.length)draft.keys=[{n:"",p:"",f:"",w:""}];newImg=imgs;
+  $("#dTitle").textContent=b?"부스 수정 · "+(b.brand||""):"새 부스 만들기";
+  $("#dAct").innerHTML='<button class="btn sm" id="cxB">취소</button>';
+  const opt=(arr,v)=>arr.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("");
+  const f=(k,l,ph="",hint="")=>`<label>${l}${hint?` <small>${hint}</small>`:""}<input type="text" id="e_${k}" value="${esc(draft[k]??"")}" placeholder="${esc(ph)}"></label>`;
+  const ta=(k,l,hint="")=>`<label>${l}${hint?` <small>${hint}</small>`:""}<textarea id="e_${k}">${esc(draft[k]??"")}</textarea></label>`;
+  $("#dBody").innerHTML=`<div class="ed">
+   <fieldset><legend>브랜드</legend><div class="f2">${f("brand","브랜드명","예: SOFT CONCRETE")}</div>
+    ${ta("concept","브랜드 콘셉트","한두 문장")}
+    <div class="f2"><label>브랜드 대표 색 <input type="color" id="e_color" value="${esc(safeColor(draft.color))}" style="height:44px;width:100%"></label></div>
+    <div class="f2">${imgField("logo","로고 이미지")}${imgField("package","패키지 디자인 이미지")}</div></fieldset>
+   <fieldset><legend>제품</legend><div class="f2">${f("product","제품명")}<label>박람회 분야<select id="e_cat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${catOf(draft)===k?"selected":""}>${v}</option>`).join("")}</select></label><label>화장품 유형 <small>법정 유형</small><select id="e_type">${opt(TYPES,draft.type)}</select></label>${f("typeDetail","세부 유형","예: 크림, 에센스, 오일")}</div>
+    <div class="f2"><label>제품 구분<select id="e_kind">${Object.entries(KIND).map(([k,v])=>`<option value="${k}" ${draft.kind===k?"selected":""}>${v}</option>`).join("")}</select></label>
+    <label>기능성 유형 <small>기능성화장품일 때만</small><select id="e_funcType"><option value="">선택 안 함</option>${opt(FUNCS,draft.funcType)}</select></label>
+    ${f("claim","표시할 효능·효과","예: 피부의 미백에 도움을 줍니다","기능성일 때")}</div></fieldset>
+   <fieldset><legend>제품 이야기</legend>
+    ${ta("bg","제작 배경","누구의 어떤 고민을 보고 이 화장품을 만들게 되었나요?")}
+    ${ta("purpose","사용 목적","어떤 목적으로, 어떤 상황에서 쓰는 제품인가요?")}
+    ${ta("howto","사용 방법","언제, 얼마나, 어떤 순서로 쓰나요? 주의할 점도 적어요")}
+    ${ta("effect","기대효과","성분의 특성과 연결해서 써요. 일반화장품은 기능성 효능이나 치료 표현을 쓸 수 없어요")}</fieldset>
+   <fieldset><legend>핵심 성분 · 특성 · 선택 이유</legend><p class="note" style="margin:0">성분마다 특성(어디서 얻었는지, 어떤 성질·작용을 하는지)과 이 제품에 고른 이유를 함께 적어요.</p><div id="keys"></div><div><button class="btn sm" id="addK" type="button">성분 추가</button></div>
+    ${ta("inci","전성분","함량이 많은 순서로, 쉼표로 구분")}</fieldset>
+   <fieldset><legend>표시사항</legend><div class="f2">${f("volume","내용량","예: 50mL")}${f("expiry","사용기한 또는 개봉 후 사용기간","예: 개봉 후 12개월")}${f("mfg","제조연월일 (맞춤형은 혼합·소분일)","예: 2026.05.20")}${f("lot","제조번호")}</div>
+    ${ta("seller","영업자 표시","예: 화장품책임판매업자 ○○ (가상)")}${ta("cautions","사용할 때의 주의사항","한 줄에 하나씩. 공통 주의사항이 미리 들어 있어요")}</fieldset>
+   <fieldset><legend>판매 정보</legend><div class="f2"><label>바코드 번호 12자리 <small>마지막 검증 숫자는 자동 계산</small><input type="text" inputmode="numeric" id="e_barcode" value="${esc(draft.barcode||"")}" maxlength="12"></label><label>가격(원)<input type="number" id="e_price" min="0" step="100" value="${esc(draft.price??"")}"></label></div>
+    ${ta("priceWhy","가격을 이렇게 정한 이유","원가(원료·용기·포장), 용량 대비 가격, 타깃 고객의 구매력, 비슷한 제품과의 비교를 근거로 써요")}<div class="bc" id="bcPrev"></div>${ta("target","타깃 고객")}</fieldset>
+   ${canTemp(id,b)?`<fieldset><legend>조사·검증 기록 (교수님만 봐요)</legend>
+    <p class="note" style="margin:0">이 칸은 전시에 공개되지 않고 교수님만 봐요. AI를 썼든 안 썼든 정직하게 적으면 돼요. AI를 쓰지 않았어도 불이익은 없어요. 어떻게 조사하고 확인했는지를 평가해요.</p>
+    <label>조사에 쓴 자료와 도구 <small>책·법령·논문·웹사이트, AI 도구 이름과 어느 칸에 썼는지. 쓰지 않았으면 ‘AI 사용 안 함’</small><textarea id="ai_tools">${esc(ai.tools||"")}</textarea></label>
+    <label>틀렸거나 고친 점, 그리고 확인한 근거 <small>AI 답이나 자료에서 틀린 것을 찾아 고친 내용과, 무엇으로 확인했는지(예: 법령, 교재 쪽수)</small><textarea id="ai_fix">${esc(ai.fix||"")}</textarea></label>
+    <label>수업에서 배운 지식으로 내가 직접 판단한 부분 <small>예: 사용 제한 원료 한도를 확인해 함량을 정함, 기능성 표현을 일반화장품 표현으로 바꿈</small><textarea id="ai_own">${esc(ai.own||"")}</textarea></label></fieldset>`:""}
+   <div id="chk"></div></div>
+   <div class="edbar"><span class="msg" id="emsg">${esc(srcNote)}</span>${b&&(me.owner||b.id===me.id)?'<span id="delWrap"><button class="btn sm" id="delB" type="button">부스 삭제</button></span>':""}${canTemp(id,b)?'<button class="btn" id="tsB" type="button">임시 저장</button>':""}<button class="btn acc" id="svB" type="button">전시에 공개</button></div>`;
+  drawKeys();bindEd();checkDraft();if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
+function imgField(k,l){const src=newImg[k]!==undefined?newImg[k]:(media[draft.id]?.[k]??draft[k]);return `<div><label>${l} <small>JPG·PNG, 자동으로 줄여 저장</small></label><div class="imgpick"><div class="pv" id="pv_${k}">${imgOk(src)?`<img src="${esc(src)}" alt="">`:"없음"}</div><input type="file" accept="image/png,image/jpeg,image/webp" id="f_${k}" aria-label="${l} 고르기"></div></div>`}
+function drawKeys(){$("#keys").innerHTML=draft.keys.map((x,i)=>`<div class="krow"><input type="text" data-k="n" data-i="${i}" value="${esc(x.n)}" placeholder="성분명 ${i+1}" aria-label="성분명 ${i+1}"><input type="text" data-k="p" data-i="${i}" value="${esc(x.p||"")}" placeholder="함량" aria-label="함량"><button class="btn sm" type="button" data-del="${i}" aria-label="성분 ${i+1} 삭제">✕</button><textarea class="kw" data-k="f" data-i="${i}" placeholder="특성: 기원, 성질, 피부·모발에서 하는 작용" aria-label="성분 ${i+1} 특성" style="min-height:64px">${esc(x.f||"")}</textarea><input class="kw" type="text" data-k="w" data-i="${i}" value="${esc(x.w||"")}" placeholder="이 제품에 고른 이유" aria-label="성분 ${i+1} 선택 이유"></div>`).join("")}
+function readAi(){const g=k=>{const el=$("#ai_"+k);return el?el.value.slice(0,5000):null};const o={tools:g("tools"),fix:g("fix"),own:g("own")};return o.tools===null?null:o}
+async function saveAi(id){const a=readAi();if(!a||!db)return;try{await db.doc("ailog/"+id).set(Object.assign(a,{savedAt:Date.now()}))}catch{}}
+function readEd(){for(const k of["cat","brand","student","concept","color","product","type","typeDetail","kind","funcType","claim","bg","purpose","howto","effect","inci","volume","expiry","mfg","lot","seller","cautions","barcode","price","priceWhy","target"]){const el=$("#e_"+k);if(el)draft[k]=k==="price"?(el.value===""?"":+el.value):el.value}}
+function bindEd(){
+  $("#cxB").onclick=()=>{const b=booths.find(x=>x.id===draft.id);b?openBooth(b.id):dlg.close()};
+  $("#dBody").oninput=e=>{const t=e.target;if(t.dataset.k){draft.keys[+t.dataset.i][t.dataset.k]=t.value}else readEd();checkDraft();clearTimeout(lsT);const id=draft.id;lsT=setTimeout(()=>lsSet("bf-booth-"+id,{form:pickForm(draft),ai:readAi(),at:Date.now()}),700)};
+  $("#keys").onclick=e=>{const d=e.target.dataset.del;if(d!==undefined){draft.keys.splice(+d,1);if(!draft.keys.length)draft.keys.push({n:"",p:"",f:"",w:""});drawKeys();checkDraft()}};
+  $("#addK").onclick=()=>{draft.keys.push({n:"",p:"",f:"",w:""});drawKeys()};
+  for(const k of["logo","package"])$("#f_"+k).onchange=async e=>{const file=e.target.files[0];if(!file)return;$("#emsg").textContent="이미지를 줄이는 중…";try{newImg[k]=await shrink(file,k==="logo"?512:1000);$("#pv_"+k).innerHTML=`<img src="${newImg[k]}" alt="">`;$("#emsg").textContent=""}catch{$("#emsg").textContent="이미지를 읽지 못했어요. 다른 파일로 해 보세요."}};
+  $("#svB").onclick=save;if($("#tsB"))$("#tsB").onclick=tempSave;
+  if($("#delB"))$("#delB").onclick=()=>{$("#delWrap").innerHTML='<span class="confirm">정말 삭제할까요? <button class="btn sm acc" id="delY" type="button">삭제</button><button class="btn sm" id="delN" type="button">아니요</button></span>';$("#delN").onclick=()=>openEditor(draft.id);$("#delY").onclick=delBooth};
+}
+function checkDraft(){
+  const d=draft,w=[];const txt=[d.brand,d.concept,d.product,d.claim,d.purpose,d.howto,d.effect,...d.keys.map(k=>k.w)].join(" ");
+  if(d.kind!=="functional"&&/미백|주름|자외선\s*차단|여드름|탈모|튼살|아토피/.test(txt))w.push("일반·맞춤형화장품에는 기능성 효능(미백, 주름 개선, 자외선 차단, 여드름 완화 등)을 표현할 수 없어요. 기능성으로 바꾸거나 표현을 고쳐 주세요.");
+  if(/치료|재생|염증|살균|항균|처방|의약/.test(txt))w.push("‘치료·재생·염증·살균’처럼 의약품으로 오인될 수 있는 표현이 있어요.");
+  if(d.kind==="functional"&&!d.funcType)w.push("기능성 유형을 골라 주세요.");
+  if(d.kind==="functional"&&!d.claim)w.push("기능성화장품은 표시할 효능·효과 문구를 적어 주세요(예: 피부의 미백에 도움을 줍니다).");
+  if(/개봉/.test(d.expiry||"")&&!d.mfg)w.push("개봉 후 사용기간을 쓰면 제조연월일(맞춤형은 혼합·소분일)도 함께 적어야 해요.");
+  if(d.kind==="custom"&&!d.mfg)w.push("맞춤형화장품은 혼합·소분일을 적어 주세요.");
+  if(d.kind==="custom"&&!/맞춤형/.test(d.seller||""))w.push("맞춤형화장품은 영업자 표시에 맞춤형화장품판매업자를 적어 주세요.");
+  if(!/^\d{12}$/.test(d.barcode||""))w.push("바코드 번호는 숫자 12자리로 적어 주세요.");
+  const miss=[["brand","브랜드명"],["product","제품명"],["bg","제작 배경"],["purpose","사용 목적"],["howto","사용 방법"],["effect","기대효과"],["inci","전성분"],["volume","내용량"],["expiry","사용기한"],["priceWhy","가격 책정 근거"],["target","타깃 고객"]].filter(([k])=>!String(d[k]||"").trim()).map(([,l])=>l);
+  const nf=d.keys.filter(k=>k.n.trim()&&!String(k.f||"").trim()).map(k=>k.n.trim());if(nf.length)w.push("특성을 아직 적지 않은 성분: "+nf.join(", "));
+  if(miss.length)w.push("아직 비어 있어요: "+miss.join(", "));
+  $("#chk").innerHTML=w.length?`<div class="warn"><b>자가 점검</b> (수업용 참고, 최종 확인은 교수님과 함께)<ul>${w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:'<div class="ok"><b>자가 점검</b> 눈에 띄는 문제가 없어요. 최종 확인은 교수님과 함께 해요.</div>';
+  $("#bcPrev").innerHTML=barcode(d.barcode)+"<small>교육용 가상 바코드 · 실제 GS1 상품식별코드가 아님</small>";
+}
+function shrink(file,max){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(url);let s=Math.min(1,max/Math.max(im.width,im.height)),out="";for(let t=0;t<6;t++){const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext("2d");if(max<=512){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/webp",.82);if(!out.startsWith("data:image/webp"))out=c.toDataURL("image/jpeg",.82);if(out.length<200000)break;s*=.75}res(out)};im.onerror=()=>{URL.revokeObjectURL(url);rej()};im.src=url})}
+let saving=false;
+async function save(){
+  if(saving||!db)return;if(!me.owner&&!(await hasConsent())){$("#emsg").textContent="먼저 개인정보 동의서를 제출해야 부스를 저장할 수 있어요.";return}readEd();saving=true;$("#svB").disabled=true;$("#emsg").textContent="저장하는 중…";
+  const d=draft,id=d.id;const now=Date.now();const tmpOK=canTemp(id,booths.find(x=>x.id===id));
+  const body={cat:CATS[d.cat]?d.cat:catFrom(d.type),student:d.example?d.student:"",pubName:(!me.owner&&myConsent&&myConsent.required&&myConsent.name_public)?String(myConsent.name||"").slice(0,40):(me.owner?(d.pubName||""):""),brand:d.brand,concept:d.concept,color:safeColor(d.color),product:d.product,type:d.type,typeDetail:d.typeDetail,kind:d.kind,funcType:d.kind==="functional"?d.funcType:"",claim:d.kind==="functional"?d.claim:"",bg:d.bg||"",purpose:d.purpose||"",howto:d.howto||"",effect:d.effect||"",keys:d.keys.filter(k=>k.n.trim()).map(k=>({n:k.n,p:k.p||"",f:k.f||"",w:k.w||""})),inci:d.inci,volume:d.volume,expiry:d.expiry,mfg:d.mfg,lot:d.lot,seller:d.seller,cautions:d.cautions,barcode:String(d.barcode||"").replace(/\D/g,"").slice(0,12),price:d.price,priceWhy:d.priceWhy||"",target:d.target,example:!!d.example,note:d.note||"",createdAt:d.createdAt||now,updatedAt:now};if(d.pamphletAt)body.pamphletAt=d.pamphletAt;
+  try{
+    for(const k of Object.keys(newImg)){await db.doc(`booths/${id}/media/${k}`).set({src:newImg[k]})}
+    await db.doc("booths/"+id).set(body);if(tmpOK)await saveAi(id);
+    media[id]=Object.assign({},media[id],newImg);
+    const i=booths.findIndex(x=>x.id===id);const nb=Object.assign({id},body);if(i<0)booths.push(nb);else booths[i]=nb;
+    lsDel("bf-booth-"+id);
+    if(tmpOK){try{for(const k of["logo","package"])await db.doc(`drafts/${id}/media/${k}`).delete();await db.doc("drafts/"+id).delete()}catch{}}
+    render();openBooth(id);
+  }catch(e){$("#emsg").textContent=e&&e.code==="quota_exceeded"?"저장 공간이 가득 찼어요. 교수님께 알려 주세요.":"저장하지 못했어요. 이 부스를 고칠 권한이 있는지 확인해 주세요.";$("#svB").disabled=false}
+  saving=false;
+}
+async function tempSave(){
+  if(saving||!db)return;if(!me.owner&&!(await hasConsent())){$("#emsg").textContent="먼저 개인정보 동의서를 제출해 주세요.";return}
+  readEd();saving=true;$("#tsB").disabled=true;$("#emsg").textContent="임시 저장하는 중…";
+  const id=draft.id,now=Date.now();
+  try{
+    for(const k of Object.keys(newImg)){if(imgOk(newImg[k]))await db.doc(`drafts/${id}/media/${k}`).set({src:newImg[k]})}
+    await db.doc("drafts/"+id).set({form:pickForm(draft),savedAt:now});await saveAi(id);
+    lsDel("bf-booth-"+id);
+    $("#emsg").textContent=`임시 저장했어요(${kst(now)}). 본인과 교수님만 볼 수 있고, ‘전시에 공개’를 눌러야 전시에 보여요.`;
+  }catch(e){$("#emsg").textContent=e&&e.code==="quota_exceeded"?"저장 공간이 가득 찼어요. 교수님께 알려 주세요.":"임시 저장하지 못했어요. 잠시 뒤 다시 해 보세요. 쓰던 내용은 이 기기에 남아 있어요."}
+  $("#tsB").disabled=false;saving=false;
+}
+async function delBooth(){
+  const id=draft.id;try{for(const k of["logo","package","pamphlet"])await db.doc(`booths/${id}/media/${k}`).delete();await db.doc("booths/"+id).delete();booths=booths.filter(b=>b.id!==id);dlg.close();render()}catch{$("#emsg").textContent="삭제하지 못했어요."}
+}
+
+
+/* ---------- 팜플렛 제출 ---------- */
+const kst=t=>t?new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).format(new Date(t)):"";
+function pamBlock(b){
+  const p=media[b.id]?.pamphlet,files=(p&&Array.isArray(p.files))?p.files.filter(f=>f&&/^[A-Za-z0-9_-]{8,64}$/.test(f.id||"")):[];
+  const can=canEdit(b)&&!!assets;
+  let h=`<div class="sub"><h4>박람회 팜플렛</h4>`;
+  h+=files.length?`<p class="note" style="margin:0">${canEdit(b)?"제출 "+esc(kst(p.submittedAt))+" · ":""}${files.length}장 · 누르면 크게 열려요</p><div class="pam">${files.map((f,i)=>`<a href="${esc(BFX.blob(f.id))}" target="_blank" rel="noopener"><img src="${esc(BFX.blob(f.id))}" alt="${esc((b.brand||"")+" 팜플렛 "+(i+1)+"쪽")}" loading="lazy"></a>`).join("")}</div>`:`<p class="note" style="margin:0">${b.pamphletAt?"팜플렛은 제출한 학생과 교수님만 볼 수 있어요.":"아직 제출된 팜플렛이 없어요."}</p>`;
+  if(can)h+=`<div class="upl"><label for="pamF" style="font-weight:700">${files.length?"다시 제출(이전 파일은 바뀝니다)":"팜플렛 제출"}</label><input type="file" id="pamF" multiple accept="image/png,image/jpeg,image/webp"><button class="btn sm acc" id="pamB" type="button">제출</button><span class="note" id="pamM" style="margin:0">JPG·PNG 이미지, 최대 10장. 여러 쪽이면 한 번에 모두 고르세요. 팜플렛에는 학번·연락처(전화번호·이메일·SNS 계정)를 넣지 마세요.</span></div>`;
+  else if(canEdit(b))h+=`<p class="note">참여 코드로 들어와야 팜플렛을 올릴 수 있어요.</p>`;
+  return h+"</div>";
+}
+let pamBusy=false;
+async function submitPam(id){
+  if(pamBusy||!assets||!db)return;const inp=$("#pamF"),msg=$("#pamM"),fs=[...(inp.files||[])];
+  if(!fs.length){msg.textContent="먼저 파일을 골라 주세요.";return}
+  if(fs.length>10){msg.textContent="한 번에 10장까지만 올릴 수 있어요.";return}
+  if(fs.some(f=>!/^image\/(png|jpeg|webp)$/.test(f.type))){msg.textContent="JPG·PNG·WEBP 이미지만 올릴 수 있어요.";return}
+  pamBusy=true;$("#pamB").disabled=true;const out=[];
+  try{
+    for(let i=0;i<fs.length;i++){msg.textContent=`올리는 중… ${i+1}/${fs.length}`;const r=await assets.upload(fs[i],{type:fs[i].type});out.push({id:r.id,name:fs[i].name.slice(0,120)})}
+    const now=Date.now(),old=media[id]?.pamphlet;
+    await db.doc(`booths/${id}/media/pamphlet`).set({files:out,submittedAt:now});
+    await db.doc("booths/"+id).update({pamphletAt:now,updatedAt:now});
+    if(old&&Array.isArray(old.files))for(const f of old.files){try{await assets.delete(f.id)}catch{}}
+    media[id]=Object.assign({},media[id],{pamphlet:{files:out,submittedAt:now},_v:""});
+    const b=booths.find(x=>x.id===id);if(b){b.pamphletAt=now;b.updatedAt=now}
+    render();openBooth(id);
+  }catch(e){const c=e&&e.code;msg.textContent=c==="too_large"?"파일이 너무 커요(장당 32MB 이하).":c==="unsupported_type"?String(e.message||"이 파일 형식은 올릴 수 없어요."):c==="quota_or_state"?"저장 공간이 가득 찼어요. 교수님께 알려 주세요.":"제출하지 못했어요. 잠시 뒤 다시 해 보세요.";$("#pamB").disabled=false;
+    for(const f of out){try{await assets.delete(f.id)}catch{}}}
+  pamBusy=false;
+}
+
+
+/* ---------- 개인정보 동의서 ---------- */
+const CONSENT_VER="2027-1-ext";
+let myConsent;
+async function hasConsent(){if(!db||!me.id)return false;if(myConsent!==undefined)return !!(myConsent&&myConsent.required);try{const s=await db.doc("consent/"+me.id).get();myConsent=s.exists?s.data():null}catch{myConsent=null}return !!(myConsent&&myConsent.required)}
+async function syncName(){const b=booths.find(x=>x.id===me.id);if(!b)return;const n=(myConsent&&myConsent.required&&myConsent.name_public)?String(myConsent.name||"").slice(0,40):"";if((b.pubName||"")===n)return;try{await db.doc("booths/"+me.id).update({pubName:n});b.pubName=n;render()}catch{}}
+async function openConsent(thenBooth){
+  if(!db||!me.id)return;await hasConsent();const c=myConsent||{};
+  $("#dTitle").textContent="개인정보 수집·이용 동의서";
+  $("#dAct").innerHTML='<button class="btn sm" id="cxC">닫기</button>';
+  const row=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`;
+  $("#dBody").innerHTML=`<div class="ed">
+  <p style="margin:0">브랜드 박람회 참가와 수업 평가를 위해 아래 개인정보를 수집·이용합니다. 내용을 읽고 동의 여부를 골라 주세요. 동의서를 내야 전시 부스에 화장품을 등록할 수 있어요.</p>
+  <fieldset><legend>1. 수업 운영·평가를 위한 수집·이용 (필수)</legend>
+  <table class="lab"><tbody>${row("수집·이용 목적","브랜드 박람회 참가자 확인, 부스·팜플렛 제출 확인, 1차 답안에 대한 교수 의견 전달과 3차 시험 배부용 사본 제작, 수업 평가")}${row("수집 항목","① 동의 여부와 동의 일시, 참여 코드와 그 코드에 연결된 참가자 번호(이름이 아닌 무작위 기호) ② 이름(2번 실명 공개에 동의한 경우만) ③ 내가 작성·제출한 내용: 부스 내용(임시 저장본 포함), 팜플렛 이미지와 제출 시각, 조사·검증 기록, 1차 답안 사본(과 온라인 논증문을 쓴 경우 그 글), 각 저장·제출 시각 ④ 내 답안에 대한 교수 의견. 학번·연락처는 받지 않아요.")}${row("보유·이용 기간","해당 학기 종료일부터 2년 동안 보관한 뒤 파기해요.")}${row("보관 장소(처리 위탁)","교수님이 데이터베이스 서비스 Supabase(Supabase Inc., 미국 회사)에 보관 업무를 맡겨, 이 회사의 서울 지역(대한민국) 서버에 저장해요. 내 자료는 내 참여 코드와 교수님 계정으로만 열리도록 설정했어요.")}${row("거부할 권리와 불이익","동의를 거부할 수 있어요. 거부하면 이 온라인 부스에 등록할 수 없고, 대신 온라인 부스와 같은 항목의 양식을 12주차까지 교수님께 직접 제출하면 같은 기준으로 채점받아요(전시에는 올리지 않아요).")}${row("열람 범위","전시에 공개한 부스 내용과 팜플렛은 링크가 있는 누구나 볼 수 있어요. 실명 공개에 동의한 이름도 내 부스에 공개돼요. 동의 기록, 임시 저장본, 조사·검증 기록, 1차 답안, 교수 의견, 제출 시각은 나와 담당 교수만 볼 수 있어요.")}</tbody></table>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="c_req" ${c.required?"checked":""} style="width:22px;height:22px"> 위 내용을 읽었고, 수업 운영·평가를 위한 수집·이용에 동의합니다.</label></fieldset>
+  <fieldset><legend>2. 박람회 페이지에 실명 공개 (선택)</legend>
+  <p class="note" style="margin:0">동의하면 내 부스에 이름이 공개돼요. 동의하지 않으면 브랜드명만 보여요. 공개 페이지는 링크가 있는 누구나 볼 수 있어요. 동의하지 않아도 불이익은 없어요.</p>
+  <div class="kind"><label><input type="radio" name="c_np" value="1" ${c.name_public?"checked":""}> 동의함</label><label><input type="radio" name="c_np" value="0" ${c.required&&!c.name_public?"checked":""}> 동의하지 않음</label></div>
+  <label id="c_nameW" ${c.name_public?"":"hidden"}>부스에 공개할 이름<input type="text" id="c_name" value="${esc(c.name||"")}" autocomplete="name" maxlength="40"></label></fieldset>
+  <fieldset><legend>3. 본인 사진(얼굴) 공개 (선택)</legend>
+  <p class="note" style="margin:0">팜플렛이나 패키지 이미지에 내 얼굴 사진을 넣어 공개하는 것에 대한 동의예요. 동의하지 않으면 얼굴이 나온 사진은 올리지 마세요. 동의하지 않아도 불이익은 없어요.</p>
+  <div class="kind"><label><input type="radio" name="c_pp" value="1" ${c.photo_public?"checked":""}> 동의함</label><label><input type="radio" name="c_pp" value="0" ${c.required&&!c.photo_public?"checked":""}> 동의하지 않음</label></div></fieldset>
+  <p class="note" style="margin:0">언제든 이 화면에서 동의를 바꾸거나 철회할 수 있어요. 필수 동의를 철회하면 부스는 교수님 확인 후 내려갈 수 있어요. 문의: 교수님 학교 메일(첫 시간 수업 안내문에 있어요)</p>
+  ${c.signedAt?`<p class="note" style="margin:0">제출한 날짜: ${esc(kst(c.signedAt))}</p>`:""}
+  </div><div class="edbar"><span class="msg" id="cmsg"></span>${c.required?'<button class="btn sm" id="cWd" type="button">동의 철회</button>':""}<button class="btn acc" id="cSv" type="button">동의서 제출</button></div>`;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+  $("#cxC").onclick=()=>dlg.close();
+  for(const r of document.querySelectorAll("input[name=c_np]"))r.onchange=()=>{$("#c_nameW").hidden=r.value!=="1"||!r.checked};
+  $("#cSv").onclick=async()=>{
+    const name=$("#c_name").value.trim(),req=$("#c_req").checked,np=document.querySelector('input[name=c_np]:checked'),pp=document.querySelector('input[name=c_pp]:checked');
+    if(!req){$("#cmsg").textContent="필수 항목에 동의해야 부스를 등록할 수 있어요.";return}
+    if(!np||!pp){$("#cmsg").textContent="실명 공개와 사진 공개에 각각 동의 여부를 골라 주세요.";return}
+    if(np.value==="1"&&!name){$("#cmsg").textContent="부스에 공개할 이름을 적어 주세요.";return}
+    $("#cSv").disabled=true;$("#cmsg").textContent="제출하는 중…";
+    const doc={...(np.value==="1"?{name:name.slice(0,40)}:{}),required:true,name_public:np.value==="1",photo_public:pp.value==="1",version:CONSENT_VER,signedAt:Date.now()};
+    try{await db.doc("consent/"+me.id).set(doc);myConsent=doc;await syncName();$("#cmsg").textContent="제출했어요.";if(thenBooth)openEditor(me.id);else openConsent(false)}
+    catch{$("#cmsg").textContent="제출하지 못했어요. 잠시 뒤 다시 해 보세요.";$("#cSv").disabled=false}
+  };
+  if($("#cWd"))$("#cWd").onclick=()=>{const w=$("#cWd");w.outerHTML='<span class="confirm" id="wdc">정말 철회할까요? <button class="btn sm acc" id="wdY" type="button">철회</button><button class="btn sm" id="wdN" type="button">아니요</button></span>';
+    $("#wdN").onclick=()=>openConsent(false);
+    $("#wdY").onclick=async()=>{try{await db.doc("consent/"+me.id).delete();myConsent=null;await syncName();openConsent(false)}catch{$("#cmsg").textContent="철회하지 못했어요."}}};
+}
+/* ---------- 논증문(소논문): 1차 중간·3차 기말 ---------- */
+const ROUNDS={mid:{col:"essays",label:"1차 답안 옮겨 적기",short:"1차"},final:{col:"essays_final",label:"3차 기말 완성 논증문",short:"3차"}};
+const ESSAY=[["brand","브랜드명","아직 정하지 않았으면 가칭을 써요. 박람회 부스와 같은 이름으로 맞춰 주세요",0],["title","제목","주장이 드러나게 한 줄로 써요. 예: ○○ 성분 중심 설계가 △△ 고객의 □□ 고민에 맞는 이유",0],
+ ["intro","Ⅰ. 서론","제작 배경과 문제 제기, 이 글에서 주장하려는 것(연구 질문)을 밝혀요.",1],
+ ["body","Ⅱ. 본론","주장을 뒷받침하는 근거를 단락으로 나눠 써요.\n① 핵심 성분의 특성과 선택 근거\n② 안전성과 화장품 법규(사용 제한 원료, 표시·광고 표현 등) 적용\n③ 사용 목적과 사용 방법, 기대효과의 근거\n④ 예상되는 반론이나 한계와 그에 대한 답",1],
+ ["concl","Ⅲ. 결론","주장을 요약하고, 보완할 점이나 앞으로의 계획을 적어요.",1],
+ ["refs","참고문헌","본문에서 인용한 자료만 한 줄에 하나씩 적어요. 예: 저자(연도). 제목. 발행처 또는 URL(확인한 날짜)",1]];
+const eChars=e=>["intro","body","concl"].reduce((n,k)=>n+String((e||{})[k]||"").length,0);
+let eSaving=false,eT=0,lockCache=null;
+async function getLocks(){if(lockCache)return lockCache;try{const s=await db.doc("settings/rounds").get();lockCache=s.exists?s.data():{}}catch{lockCache={}}return lockCache}
+const essayView=e=>`${e.brand?`<p class="note" style="margin:0">브랜드: ${esc(e.brand)}</p>`:""}<h3>${esc(e.title||"(제목 없음)")}</h3>${ESSAY.slice(2).map(([k,l])=>`<h4>${l}</h4><p>${esc(e[k]||"(비어 있음)")}</p>`).join("")}`;
+/* ---------- 1차 답안 옮겨 적기 (시험지 구성과 같은 칸) ---------- */
+const CUST={"가":"가. 20세 대학생","나":"나. 45세 직장인","다":"다. 6세 아이의 보호자"};
+const SENT=["ㄱ","ㄴ","ㄷ","ㄹ"];
+const isE1=e=>e&&e.format==="exam1";
+const hasE=e=>!!e&&(isE1(e)?!!(e.cust||e.essay||e.claim):!!(e.title||eChars(e)));
+const e1Chars=e=>String(e.essay||"").length;
+function e1View(e){if(!isE1(e))return essayView(e);const r=Array.isArray(e.r)?e.r:[];const s=e.s||{};const td=v=>`<td style="white-space:pre-wrap">${esc(v||"")}</td>`;
+  return `<h4>문항 1-1. 고객과 문제</h4><table class="lab"><tbody><tr><th>고른 고객</th>${td(CUST[e.cust]||e.cust)}</tr><tr><th>문제 ①</th>${td(e.p1)}</tr><tr><th>문제 ②</th>${td(e.p2)}</tr><tr><th>이 제품이 필요한 이유</th>${td(e.need)}</tr></tbody></table>
+  <h4>문항 1-2. 질문</h4><table class="lab"><tbody><tr><th>사실 질문</th>${td(e.qf)}</tr><tr><th>핵심 질문</th>${td(e.qk)}</tr></tbody></table>
+  <h4>문항 2. 원료</h4><table class="lab"><thead><tr><th>원료</th><th>특성</th><th>고객의 어떤 문제에 맞는가</th><th>쓸 때 주의할 점</th></tr></thead><tbody>${[0,1,2].map(i=>{const x=r[i]||{};return `<tr>${td(x.n)}${td(x.f)}${td(x.m)}${td(x.c)}</tr>`}).join("")}<tr><th>넣지 않을 원료</th>${td(e.non)}<th>이유</th>${td(e.nonw)}</tr></tbody></table>
+  <h4>문항 3. 의뢰서 문장 판단</h4><table class="lab"><thead><tr><th>문장</th><th>○/×</th><th>고친 문장과 근거</th></tr></thead><tbody>${SENT.map(k=>`<tr><th>${k}</th>${td((s[k]||{}).ox)}${td((s[k]||{}).fix)}</tr>`).join("")}</tbody></table>
+  <h4>문항 4. 글의 뼈대</h4><table class="lab"><tbody><tr><th>주장</th>${td(e.claim)}</tr><tr><th>근거 ①과 ②</th>${td(e.grounds)}</tr><tr><th>반론과 내 답</th>${td(e.counter)}</tr></tbody></table>
+  <h4>문항 5. 답안 글</h4><p>${esc(e.essay||"(비어 있음)")}</p>`}
+async function openExam1(id,e,note,lk){
+  if(!isE1(e)&&hasE(e))note=(note?note+" ":"")+"예전 형식으로 쓴 내용이 있어요. 새 칸에 옮겨 적고 제출하면 바뀌어요.";
+  const v=isE1(e)?e:{};const r=Array.isArray(v.r)?v.r:[];const s=v.s||{};
+  const ta=(k,l,val,h="",mh=70)=>`<label>${l}${h?` <small>${esc(h)}</small>`:""}<textarea id="x_${k}" maxlength="8000" style="min-height:${mh}px">${esc(val||"")}</textarea></label>`;
+  $("#dTitle").textContent="내 1차 답안 옮겨 적기";
+  $("#dAct").innerHTML='<button class="btn sm" id="bkP">평가 답안 목록</button><button class="btn sm" id="cxE">닫기</button>';
+  $("#dBody").innerHTML=`<div class="ed">
+  <div class="warn"><b>시험지에 쓴 그대로 옮겨 적어 주세요.</b> 채점은 종이 원본으로 해요. 여기 옮겨 적은 내용은 교수님 의견을 받고, 3차 시험 때 나눠 줄 사본을 만드는 데 써요. 고쳐 쓰고 싶은 점은 3차 시험에서 발전시키면 돼요.</div>
+  <p class="note" style="margin:0">본인과 교수님만 볼 수 있고 전시에는 공개되지 않아요. 학번·연락처는 쓰지 마세요.</p>
+  <fieldset><legend>문항 1-1. 고객과 문제</legend>
+   <div class="kind">${Object.entries(CUST).map(([k,l])=>`<label><input type="radio" name="x_cust" value="${k}" ${v.cust===k?"checked":""}> ${esc(l)}</label>`).join("")}</div>
+   ${ta("p1","문제 ①",v.p1)}${ta("p2","문제 ②",v.p2)}${ta("need","이 제품이 필요한 이유",v.need)}</fieldset>
+  <fieldset><legend>문항 1-2. 제품을 만들기 전에 답을 찾아야 할 질문</legend>${ta("qf","사실 질문",v.qf,"자료를 보면 답이 나오는 질문",50)}${ta("qk","핵심 질문",v.qk,"‘왜’나 ‘어떻게’로 묻고 근거를 대며 답해야 하는 질문",50)}</fieldset>
+  <fieldset><legend>문항 2. 원료 세 가지</legend>${[0,1,2].map(i=>{const x=r[i]||{};return `<div class="krow" style="grid-template-columns:minmax(0,1fr)"><input type="text" id="x_r${i}n" value="${esc(x.n||"")}" placeholder="원료 ${["①","②","③"][i]}" aria-label="원료 ${i+1}"><textarea class="kw" id="x_r${i}f" placeholder="이 원료의 특성" aria-label="원료 ${i+1} 특성" style="min-height:56px">${esc(x.f||"")}</textarea><textarea class="kw" id="x_r${i}m" placeholder="고객의 어떤 문제에 맞는가" aria-label="원료 ${i+1} 고객 문제" style="min-height:56px">${esc(x.m||"")}</textarea><textarea class="kw" id="x_r${i}c" placeholder="쓸 때 주의할 점" aria-label="원료 ${i+1} 주의할 점" style="min-height:56px">${esc(x.c||"")}</textarea></div>`}).join("")}
+   <div class="f2"><label>넣지 않을 원료<input type="text" id="x_non" value="${esc(v.non||"")}"></label>${ta("nonw","이유",v.nonw,"",44)}</div></fieldset>
+  <fieldset><legend>문항 3. 의뢰서 네 문장 판단</legend>${SENT.map(k=>{const x=s[k]||{};return `<div style="display:grid;gap:6px;padding-bottom:8px;border-bottom:1px dashed var(--line)"><div class="kind"><b>${k}</b><label><input type="radio" name="x_ox_${k}" value="○" ${x.ox==="○"?"checked":""}> ○ 그대로</label><label><input type="radio" name="x_ox_${k}" value="×" ${x.ox==="×"?"checked":""}> × 고쳐야 함</label></div><textarea id="x_fix_${k}" placeholder="고친 문장과 근거 (×인 경우만)" aria-label="${k} 고친 문장과 근거" style="min-height:56px">${esc(x.fix||"")}</textarea></div>`}).join("")}</fieldset>
+  <fieldset><legend>문항 4. 글의 뼈대</legend>${ta("claim","주장",v.claim,"어떤 고객에게 어떤 제품이 적합한가",50)}${ta("grounds","근거 ①과 ②",v.grounds)}${ta("counter","반론과 내 답",v.counter)}</fieldset>
+  <fieldset><legend>문항 5. 답안 글</legend>${ta("essay","한 편의 글",v.essay,"시험지 답안 칸에 쓴 글 전체",260)}<p class="note" style="margin:0" id="esCnt"></p></fieldset>
+  ${v.submittedAt?`<p class="note" style="margin:0">마지막 제출: ${esc(kst(v.submittedAt))}</p>`:""}</div>
+  <div class="edbar"><span class="msg" id="esMsg">${esc(note)}</span><button class="btn" id="esTs" type="button">임시 저장</button><button class="btn acc" id="esSb" type="button">${v.submittedAt?"다시 제출":"제출"}</button></div>`;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+  const val=k=>{const el=$("#x_"+k);return el?el.value.slice(0,8000):""};const rad=n=>{const el=document.querySelector(`input[name="${n}"]:checked`);return el?el.value:""};
+  const read=()=>({format:"exam1",cust:rad("x_cust"),p1:val("p1"),p2:val("p2"),need:val("need"),qf:val("qf"),qk:val("qk"),r:[0,1,2].map(i=>({n:val(`r${i}n`),f:val(`r${i}f`),m:val(`r${i}m`),c:val(`r${i}c`)})),non:val("non"),nonw:val("nonw"),s:Object.fromEntries(SENT.map(k=>[k,{ox:rad("x_ox_"+k),fix:val("fix_"+k)}])),claim:val("claim"),grounds:val("grounds"),counter:val("counter"),essay:val("essay")});
+  const cnt=()=>{$("#esCnt").textContent=`${e1Chars(read()).toLocaleString("ko-KR")}자 · 공백 포함`};cnt();
+  const keep=()=>{if($("#x_essay"))lsSet(lk,{form:read(),at:Date.now()})};
+  $("#dBody").oninput=()=>{cnt();clearTimeout(eT);eT=setTimeout(keep,700)};$("#dBody").onchange=()=>{clearTimeout(eT);eT=setTimeout(keep,300)};
+  $("#cxE").onclick=()=>dlg.close();$("#bkP").onclick=()=>{$("#dBody").onchange=null;openEssayPick()};
+  const put=async submit=>{
+    if(eSaving)return;if(!(await hasConsent())){$("#esMsg").textContent="먼저 개인정보 동의서를 제출해 주세요.";return}
+    lockCache=null;const L2=await getLocks();if(L2.midLocked){$("#esMsg").textContent="방금 마감되어 저장할 수 없어요. 교수님께 문의해 주세요.";return}
+    const f=read();if(submit&&(!f.cust||!f.essay.trim())){$("#esMsg").textContent="고른 고객과 문항 5 답안 글은 꼭 옮겨 적어야 제출할 수 있어요.";return}
+    eSaving=true;$("#esMsg").textContent=submit?"제출하는 중…":"임시 저장하는 중…";const now=Date.now();
+    const doc=Object.assign({},f,{round:"mid",savedAt:now,chars:e1Chars(f),submittedAt:submit?now:(v.submittedAt||null),firstSubmittedAt:v.firstSubmittedAt||(submit?now:null)});
+    if(!isE1(e)&&hasE(e))doc.legacy=Object.fromEntries(ESSAY.map(([k])=>[k,e[k]||""]));else if(e.legacy)doc.legacy=e.legacy;
+    try{await db.doc("essays/"+id).set(doc);Object.assign(v,doc);e=doc;lsDel(lk);$("#esMsg").textContent=submit?`제출했어요(${kst(now)}).`:`임시 저장했어요(${kst(now)}).`;$("#esSb").textContent=v.submittedAt?"다시 제출":"제출"}
+    catch{$("#esMsg").textContent="저장하지 못했어요. 쓰던 내용은 이 기기에 남아 있어요. 잠시 뒤 다시 해 보세요."}
+    eSaving=false};
+  $("#esTs").onclick=()=>put(false);$("#esSb").onclick=()=>put(true);
+}
+/* ---------- 3차 배부용 인쇄 ---------- */
+function printPack(list){
+  const old=document.getElementById("printArea");if(old)old.remove();
+  const div=document.createElement("div");div.id="printArea";
+  div.innerHTML=list.map(({b,e,fb,brand,n})=>{const keys=(b&&b.keys||[]).filter(k=>k&&k.n);return `<section class="pp"><p class="pph">3차 기말 배부용 · ${esc(n)} · ${esc(brand||"브랜드 미정")} · 이름 ____________</p>
+   <h2>내 브랜드 성분표</h2>${b?`<table class="lab"><tbody><tr><th>제품명</th><td>${esc(b.product||"-")}</td></tr><tr><th>대상 고객</th><td>${esc(b.target||"-")}</td></tr></tbody></table>
+   <table class="lab"><thead><tr><th>핵심 성분</th><th>함량</th></tr></thead><tbody>${keys.length?keys.map(k=>`<tr><td>${esc(k.n)}</td><td>${esc(k.p||"")}</td></tr>`).join(""):'<tr><td colspan="2">입력 전</td></tr>'}</tbody></table><p><b>전성분</b> ${esc(b.inci||"입력 전")}</p>`:"<p>아직 부스가 없어요.</p>"}
+   <h2>1차 답안 사본 (학생이 옮겨 적은 내용)</h2>${e?e1View(e):"<p>옮겨 적은 답안이 없어요.</p>"}
+   <h2>교수님 의견</h2><p style="white-space:pre-wrap">${esc(fb&&fb.text||"(없음)")}</p></section>`}).join("");
+  document.body.appendChild(div);if(dlg.open)dlg.close();
+  const done=()=>{div.remove();window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);
+  try{window.print()}catch{}
+}
+async function openEssayPick(){
+  if(!db||!me.id)return;clearTimeout(eT);$("#dBody").oninput=null;const L=await getLocks();
+  let m={},f={},fb={};try{const [a,b,c]=await Promise.all([db.doc("essays/"+me.id).get(),db.doc("essays_final/"+me.id).get(),db.doc("feedback/"+me.id).get()]);m=a.exists?a.data():{};f=b.exists?b.data():{};fb=c.exists?c.data():{}}catch{}
+  const st=(e,lk)=>e.submittedAt?`제출 ${esc(kst(e.submittedAt))}`:(e.savedAt?"작성 중(제출 전)":"아직 쓰지 않음")+(lk?" · 마감됨":"");
+  $("#dTitle").textContent="내 평가 답안";$("#dAct").innerHTML='<button class="btn sm" id="cxE">닫기</button>';
+  $("#dBody").innerHTML=`<div class="ed"><p style="margin:0">1차 시험이 끝나면 시험지에 쓴 답안을 여기에 그대로 옮겨 적어요. 교수님이 9~10주차에 의견을 적어 주시고, 3차 시험 때 내 1차 답안 사본과 부스 성분표를 나눠 받아요. 채점은 종이 원본으로 해요. <b>본인과 교수님만 볼 수 있고 전시에는 공개되지 않아요.</b></p>
+  <fieldset><legend>1차 답안 옮겨 적기</legend><p class="note" style="margin:0">${st(m,L.midLocked)}</p><div><button class="btn acc" data-r="mid" type="button">${L.midLocked?"1차 제출본 보기":m.savedAt?"이어 쓰기":"옮겨 적기 시작"}</button></div></fieldset>
+  ${fb.text?`<fieldset><legend>교수님 의견 (1차 답안)</legend><p style="margin:0;white-space:pre-wrap">${esc(fb.text)}</p><p class="note" style="margin:0">${esc(kst(fb.at))}</p></fieldset>`:""}
+  ${L.showFinal?`<fieldset><legend>3차 완성 논증문 (온라인, 사용 여부는 교수님 안내에 따름)</legend><p class="note" style="margin:0">${st(f,L.finalLocked)}${f.submittedAt?` · 본문 ${eChars(f).toLocaleString("ko-KR")}자`:""}</p><div><button class="btn acc" data-r="final" type="button">${L.finalLocked?"3차 제출본 보기":f.savedAt?"이어 쓰기":"쓰기 시작"}</button></div></fieldset>`:""}</div>`;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$("#cxE").onclick=()=>dlg.close();
+  $("#dBody").onclick=e=>{const r=e.target.dataset.r;if(r)openEssay(me.id,r)};
+}
+async function openEssay(id,round){
+  if(!db||!id)return;const R=ROUNDS[round]||ROUNDS.mid;const own=id===me.id&&!me.owner;if(!own&&!me.owner)return;
+  $("#dBody").onclick=null;clearTimeout(eT);$("#dBody").oninput=null;
+  let e={};try{const s=await db.doc(R.col+"/"+id).get();if(s.exists)e=s.data()}catch{}
+  const b=booths.find(x=>x.id===id);
+  if(!own){
+    let fb={};if(round==="mid"){try{const s=await db.doc("feedback/"+id).get();if(s.exists)fb=s.data()}catch{}}
+    $("#dTitle").textContent=R.label+" · "+(b?.brand||"참가자")+" (교수님만 보여요)";
+    $("#dAct").innerHTML=(round==="mid"?'<button class="btn sm" id="prS">이 학생 인쇄</button>':"")+'<button class="btn sm" id="bkE">교수자 모드로</button><button class="btn sm" id="cxE">닫기</button>';
+    $("#dBody").innerHTML=`<div class="ed essay">${hasE(e)?`<p class="note" style="margin:0">${e.submittedAt?"제출 "+esc(kst(e.submittedAt)):"아직 제출하지 않음(임시 저장본)"}${e.submittedAt&&e.savedAt>e.submittedAt?" · 제출 뒤 "+esc(kst(e.savedAt))+"에 고친 내용이 있어요(다시 제출하지 않음)":""} · ${(round==="mid"&&isE1(e)?e1Chars(e):eChars(e)).toLocaleString("ko-KR")}자</p>${round==="mid"?e1View(e):essayView(e)}${e.legacy?`<details><summary>예전 형식으로 쓴 내용</summary>${essayView(e.legacy)}</details>`:""}`:'<p class="note">아직 옮겨 적은 내용이 없어요.</p>'}
+    ${round==="mid"?`<fieldset><legend>학생에게 보낼 의견</legend><p class="note" style="margin:0">이 학생 본인에게만 보여요. 다른 학생에게는 보이지 않아요. 점수는 적지 말고 고칠 점만 적어 주세요(점수는 비공개 채점표에).</p><textarea id="fbT" maxlength="5000" style="min-height:140px">${esc(fb.text||"")}</textarea><div class="confirm"><button class="btn sm acc" id="fbS" type="button">피드백 저장</button><span class="note" id="fbM" style="margin:0">${fb.at?"마지막 저장 "+esc(kst(fb.at)):""}</span></div></fieldset>`:""}</div>`;
+    if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$("#cxE").onclick=()=>dlg.close();$("#bkE").onclick=openGrades;
+    if($("#prS"))$("#prS").onclick=async()=>{let fb2=null;try{const s=await db.doc("feedback/"+id).get();fb2=s.exists?s.data():null}catch{}printPack([{b,e:hasE(e)?e:null,fb:fb2,brand:b?.brand||e.brand,n:b?no(sorted().indexOf(b)):"부스 전"}])};
+    if($("#fbS"))$("#fbS").onclick=async()=>{const t=$("#fbT").value.trim();try{if(t){const now=Date.now();await db.doc("feedback/"+id).set({text:t,at:now});$("#fbM").textContent="저장했어요 "+kst(now)}else{await db.doc("feedback/"+id).delete();$("#fbM").textContent="피드백을 지웠어요."}}catch{$("#fbM").textContent="저장하지 못했어요."}};
+    return;
+  }
+  const L=await getLocks();const locked=round==="mid"?!!L.midLocked:!!L.finalLocked;
+  if(locked){
+    $("#dTitle").textContent=R.label+" (마감됨)";$("#dAct").innerHTML='<button class="btn sm" id="bkP">논증문 목록</button><button class="btn sm" id="cxE">닫기</button>';
+    $("#dBody").innerHTML=`<div class="ed essay"><p class="note" style="margin:0">교수님이 이 차수 제출을 마감했어요. ${e.submittedAt?"제출 "+esc(kst(e.submittedAt)):"제출한 기록이 없어요."}</p>${hasE(e)?(round==="mid"?e1View(e):essayView(e)):""}</div>`;
+    if(!dlg.open)dlg.showModal();$("#cxE").onclick=()=>dlg.close();$("#bkP").onclick=openEssayPick;return;
+  }
+  let note="";const lk="bf-essay-"+round+"-"+id;const loc=lsGet(lk);
+  if(loc&&loc.form&&(loc.at||0)>(e.savedAt||0)){e=Object.assign({},e,loc.form);note="저장하지 않고 닫았던 내용을 이 기기에서 되살렸어요."}
+  if(round==="mid")return openExam1(id,e,note,lk);
+  if(!e.brand){const mb=booths.find(x=>x.id===id);if(mb&&mb.brand)e=Object.assign({},e,{brand:mb.brand})}
+  let mid=null,fb=null;if(round==="final"){try{const [a,c]=await Promise.all([db.doc("essays/"+id).get(),db.doc("feedback/"+id).get()]);mid=a.exists?a.data():null;fb=c.exists?c.data():null}catch{}}
+  $("#dTitle").textContent="내 "+R.label;
+  $("#dAct").innerHTML='<button class="btn sm" id="bkP">논증문 목록</button><button class="btn sm" id="cxE">닫기</button>';
+  $("#dBody").innerHTML=`<div class="ed"><p style="margin:0">${round==="mid"?"내 화장품을 왜 이렇게 설계했는지 근거를 들어 주장하는 짧은 논문이에요.":"1차 논증문과 피드백, 박람회 부스 내용을 바탕으로 완성본을 써요. 제작 배경, 성분 특성, 사용 목적·방법, 기대효과, 가격이 하나의 흐름으로 이어지게 써 보세요. 1차 제출본은 바뀌지 않아요."} <b>본인과 교수님만 볼 수 있어요.</b></p>
+  <p class="note" style="margin:0">학번·연락처는 쓰지 마세요. 다른 자료를 옮겨 쓸 때는 따옴표와 출처를 꼭 밝혀요.</p>
+  ${round==="final"&&fb&&fb.text?`<div class="warn"><b>교수님 의견 (1차 답안)</b><p style="margin:4px 0 0;white-space:pre-wrap">${esc(fb.text)}</p></div>`:""}
+  ${round==="final"&&hasE(mid)?`<details><summary style="cursor:pointer;font-weight:700">1차 답안 보기</summary><div class="essay" style="margin-top:8px">${e1View(mid)}</div></details>${!e.savedAt&&!eChars(e)?'<div><button class="btn sm" id="cpMid" type="button">1차 내용을 복사해서 시작</button></div>':""}`:""}
+  ${ESSAY.map(([k,l,h,big])=>big?`<label>${l} <small style="white-space:pre-line">${esc(h)}</small><textarea id="es_${k}" maxlength="20000" style="min-height:${k==="body"?320:k==="refs"?110:160}px">${esc(e[k]||"")}</textarea></label>`:`<label>${l} <small>${esc(h)}</small><input type="text" id="es_${k}" maxlength="200" value="${esc(e[k]||"")}"></label>`).join("")}
+  <p class="note" style="margin:0" id="esCnt"></p>
+  ${e.submittedAt?`<p class="note" style="margin:0">마지막 제출: ${esc(kst(e.submittedAt))}. 마감 전까지 고친 뒤 다시 제출할 수 있어요.</p>`:""}</div>
+  <div class="edbar"><span class="msg" id="esMsg">${esc(note)}</span><button class="btn" id="esTs" type="button">임시 저장</button><button class="btn acc" id="esSb" type="button">${e.submittedAt?"다시 제출":"제출"}</button></div>`;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+  const read=()=>{const o={};for(const [k] of ESSAY){const el=$("#es_"+k);o[k]=el?el.value:(e[k]||"")}return o};
+  const cnt=()=>{$("#esCnt").textContent=`본문(서론·본론·결론) ${eChars(read()).toLocaleString("ko-KR")}자 · 공백 포함`};cnt();
+  $("#dBody").oninput=()=>{cnt();clearTimeout(eT);eT=setTimeout(()=>lsSet(lk,{form:read(),at:Date.now()}),700)};
+  $("#cxE").onclick=()=>dlg.close();$("#bkP").onclick=openEssayPick;
+  if($("#cpMid"))$("#cpMid").onclick=()=>{if(isE1(mid)){$("#es_intro").value=mid.claim||"";$("#es_body").value=mid.essay||"";$("#es_refs").value=""}else for(const [k] of ESSAY)$("#es_"+k).value=mid[k]||"";$("#cpMid").remove();cnt();lsSet(lk,{form:read(),at:Date.now()})};
+  const put=async submit=>{
+    if(eSaving)return;if(!(await hasConsent())){$("#esMsg").textContent="먼저 개인정보 동의서를 제출해 주세요.";return}
+    lockCache=null;const L2=await getLocks();if(round==="mid"?L2.midLocked:L2.finalLocked){$("#esMsg").textContent="방금 마감되어 저장할 수 없어요. 교수님께 문의해 주세요.";return}
+    const f=read();if(submit&&(!f.brand.trim()||!f.title.trim()||!f.intro.trim()||!f.body.trim()||!f.concl.trim())){$("#esMsg").textContent="브랜드명, 제목, 서론, 본론, 결론을 모두 써야 제출할 수 있어요.";return}
+    eSaving=true;$("#esMsg").textContent=submit?"제출하는 중…":"임시 저장하는 중…";const now=Date.now();
+    const doc=Object.assign({},f,{round,savedAt:now,chars:eChars(f),submittedAt:submit?now:(e.submittedAt||null),firstSubmittedAt:e.firstSubmittedAt||(submit?now:null)});
+    try{await db.doc(R.col+"/"+id).set(doc);e=doc;lsDel(lk);$("#esMsg").textContent=submit?`제출했어요(${kst(now)}). 마감 전까지 다시 제출할 수 있어요.`:`임시 저장했어요(${kst(now)}).`;$("#esSb").textContent=e.submittedAt?"다시 제출":"제출"}
+    catch{$("#esMsg").textContent="저장하지 못했어요. 쓰던 내용은 이 기기에 남아 있어요. 잠시 뒤 다시 해 보세요."}
+    eSaving=false};
+  $("#esTs").onclick=()=>put(false);$("#esSb").onclick=()=>put(true);
+}
+function openAi(id,a){a=a||{};const b=booths.find(x=>x.id===id);
+  $("#dTitle").textContent="조사·검증 기록 · "+(b?.brand||"참가자")+" (교수님만 보여요)";
+  $("#dAct").innerHTML='<button class="btn sm" id="bkE">교수자 모드로</button><button class="btn sm" id="cxE">닫기</button>';
+  $("#dBody").innerHTML=`<div class="ed essay"><p class="note" style="margin:0">마지막 저장 ${esc(kst(a.savedAt))}</p><h4>조사에 쓴 자료와 도구</h4><p>${esc(a.tools||"(비어 있음)")}</p><h4>틀렸거나 고친 점, 확인한 근거</h4><p>${esc(a.fix||"(비어 있음)")}</p><h4>수업 지식으로 직접 판단한 부분</h4><p>${esc(a.own||"(비어 있음)")}</p></div>`;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$("#cxE").onclick=()=>dlg.close();$("#bkE").onclick=openGrades}
+/* ---------- 교수용 제출 현황 (점수·메모는 별도 비공개 채점표에) ---------- */
+async function openGrades(){
+  if(!db||!me.owner)return;
+  $("#dTitle").textContent="교수자 모드 · 동의·제출 현황 (교수님만 보여요)";history.replaceState(null,"","#teacher");
+  $("#dAct").innerHTML='<button class="btn sm" id="prG">3차 배부용 전체 인쇄</button><button class="btn sm acc" id="cpG">현황 복사</button><button class="btn sm" id="clG">닫기</button>';
+  $("#dBody").innerHTML='<p class="note" style="padding:16px">불러오는 중…</p>';if(!dlg.open)dlg.showModal();
+  $("#clG").onclick=()=>dlg.close();
+  const getAll=async c=>{const o={};try{const s=await db.collection(c).get();s.docs.forEach(x=>{if(x.exists&&x.id!=="rule-test")o[x.id]=x.data()})}catch{}return o};
+  const [cons,e1,e3,fbs,ail]=await Promise.all([getAll("consent"),getAll("essays"),getAll("essays_final"),getAll("feedback"),getAll("ailog")]);
+  const aCell=id=>{const a=ail[id];const any=a&&(a.tools||a.fix||a.own);return any?`<span class="chip p">작성</span><br><span class="note">${esc(kst(a.savedAt))}</span><br><button class="btn sm" data-ai="${esc(id)}" type="button">읽기</button>`:'<span class="chip">없음</span>'};
+  lockCache=null;const L=await getLocks();
+  const cCell=id=>{const c=cons[id];return c&&c.required?`<span class="chip p">동의</span><br><span class="note">${esc(kst(c.signedAt))}<br>실명 공개 ${c.name_public?"동의":"거부"} · 사진 공개 ${c.photo_public?"동의":"거부"}</span>`:'<span class="chip">동의 없음</span>'};
+  const eCell=(id,r)=>{const e=(r==="mid"?e1:e3)[id];if(!e)return '<span class="chip">없음</span>';return `${e.submittedAt?'<span class="chip p">제출</span>':'<span class="chip">작성 중</span>'}<br><span class="note">${e.submittedAt?esc(kst(e.submittedAt))+"<br>":""}${(e.chars||0).toLocaleString("ko-KR")}자${e.submittedAt&&e.savedAt>e.submittedAt?"<br>제출 뒤 수정됨":""}${r==="mid"&&fbs[id]?"<br>피드백 보냄":""}</span><br><button class="btn sm" data-essay="${esc(id)}" data-round="${r}" type="button">읽기</button>`};
+  const all=sorted().filter(b=>!b.example);const ex=sorted().length-all.length;
+  const done=all.filter(b=>b.pamphletAt).length;
+  const ids=[...new Set([...all.map(b=>b.id),...Object.keys(cons),...Object.keys(e1),...Object.keys(e3)])].filter(id=>!booths.some(b=>b.id===id&&b.example));
+  const P=ids.map(id=>{const b=all.find(x=>x.id===id);return {id,b,n:b?no(sorted().indexOf(b)):"부스 전",brand:(b&&b.brand)||(e3[id]&&e3[id].brand)||(e1[id]&&e1[id].brand)||""}});
+  $("#dBody").innerHTML=`<div class="ed"><p style="margin:0"><b>참가 ${P.length}명 · 부스 ${all.length}개 · 팜플렛 제출 ${done}명 · 1차 논증문 제출 ${Object.values(e1).filter(x=>x.submittedAt).length}명 · 3차 제출 ${Object.values(e3).filter(x=>x.submittedAt).length}명</b>${ex?` <span class="note">(예시 부스 ${ex}개는 빼고 셌어요)</span>`:""}</p>
+  <div class="confirm"><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="lkM" ${L.midLocked?"checked":""} style="width:20px;height:20px"> 1차 논증문 제출 마감</label><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="shF" ${L.showFinal?"checked":""} style="width:20px;height:20px"> 온라인 3차 논증문 칸 보이기</label>${L.showFinal?`<label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="lkF" ${L.finalLocked?"checked":""} style="width:20px;height:20px"> 3차 논증문 제출 마감</label>`:""}<span class="note" id="lkMsg" style="margin:0">마감하면 학생 화면에서 그 차수를 더 고칠 수 없어요.</span></div>
+  <p class="note" style="margin:0">이 페이지에는 점수·메모·학번을 두지 않아요. 1차 답안은 ‘읽기’로 열어 의견을 남기고, ‘3차 배부용 전체 인쇄’로 학생별 1차 답안·의견·성분표를 한 장씩 뽑을 수 있어요. ‘현황 복사’를 누른 뒤 비공개 채점표의 ‘박람회 현황 붙여 넣기’에 붙여 넣으세요.</p>
+  <div class="scroll"><table class="gt"><thead><tr><th>번호</th><th>브랜드</th><th>분야</th><th>개인정보 동의</th><th>팜플렛</th><th>조사·검증 기록</th><th>1차 답안</th>${L.showFinal?"<th>3차 논증문</th>":""}<th></th></tr></thead><tbody>${P.length?P.map(({id,b,n,brand})=>`<tr><td>${n}</td><td><b>${esc(brand||"-")}</b>${b&&b.pubName?`<br><span class="note">${esc(b.pubName)}</span>`:""}${!b&&brand?'<br><span class="note">논증문에 적은 이름</span>':""}</td><td>${b?CATS[catOf(b)]:"-"}</td><td>${cCell(id)}</td><td>${b?(b.pamphletAt?`<span class="chip p">제출</span><br><span class="note">${esc(kst(b.pamphletAt))}</span>`:'<span class="chip">미제출</span>'):"-"}</td><td>${aCell(id)}</td><td>${eCell(id,"mid")}</td>${L.showFinal?`<td>${eCell(id,"final")}</td>`:""}<td>${b?`<button class="btn sm" data-open="${esc(id)}" type="button">부스</button>`:""}</td></tr>`).join(""):`<tr><td colspan="${L.showFinal?9:8}">아직 참가한 학생이 없어요.</td></tr>`}</tbody></table></div><span class="note" id="gMsg"></span></div>`;
+  const tb=$("#dBody");
+  tb.onclick=e=>{const o=e.target.dataset.open;if(o)openBooth(o);const q=e.target.dataset.essay;if(q)openEssay(q,e.target.dataset.round);const ai=e.target.dataset.ai;if(ai)openAi(ai,ail[ai])};
+  tb.onchange=async e=>{const t=e.target.id;if(t!=="lkM"&&t!=="lkF"&&t!=="shF")return;const v={midLocked:$("#lkM").checked,finalLocked:$("#lkF")?$("#lkF").checked:!!L.finalLocked,showFinal:$("#shF").checked,updatedAt:Date.now()};try{await db.doc("settings/rounds").set(v);lockCache=v;if(t==="shF")openGrades();else $("#lkMsg").textContent="설정을 저장했어요."}catch{$("#lkMsg").textContent="저장하지 못했어요."}};
+  $("#prG").onclick=()=>{const L2=P.filter(x=>e1[x.id]||x.b).map(x=>({b:x.b,e:hasE(e1[x.id])?e1[x.id]:null,fb:fbs[x.id],brand:x.brand,n:x.n}));if(!L2.length){$("#gMsg").textContent="인쇄할 학생이 없어요.";return}printPack(L2)};
+  $("#cpG").onclick=async()=>{const rows=[["번호","브랜드","분야","개인정보 동의","동의 시각","실명 공개","사진 공개","팜플렛 제출","제출 시각","조사·검증 기록","1차 논증문 제출","1차 제출 시각","1차 글자 수","3차 논증문 제출","3차 제출 시각","3차 글자 수"],...P.map(({id,b,n,brand})=>{const c=cons[id]||{},m=e1[id],f=e3[id];const st=x=>x?(x.submittedAt?"제출":"작성 중"):"없음";return [n,brand,b?CATS[catOf(b)]:"",c.required?"동의":"없음",kst(c.signedAt),c.required?(c.name_public?"동의":"거부"):"",c.required?(c.photo_public?"동의":"거부"):"",b&&b.pamphletAt?"제출":"미제출",kst(b&&b.pamphletAt),ail[id]&&(ail[id].tools||ail[id].fix||ail[id].own)?"작성":"없음",st(m),kst(m&&m.submittedAt),(m&&m.chars)||0,st(f),kst(f&&f.submittedAt),(f&&f.chars)||0]})];
+    try{await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));$("#gMsg").textContent="현황을 복사했어요. 채점표에 붙여 넣으세요."}catch{$("#gMsg").textContent="복사하지 못했어요."}};
+}
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{const c=e.target.closest(".card,.bth");if(c&&c.dataset.id)openBooth(c.dataset.id)});
+$("#plan").addEventListener("keydown",e=>{const g=e.target.closest(".bth");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openBooth(g.dataset.id)}});
+$("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.k;for(const x of $("#seg").children)x.setAttribute("aria-pressed",x===b);render()};
+$("#q").oninput=e=>{query=e.target.value;render()};
+$("#gradeBtn").onclick=openGrades;
+$("#addBtn").onclick=()=>openEditor("b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+$("#myBtn").onclick=async()=>{if(await hasConsent())openEditor(me.id);else openConsent(true)};
+$("#consBtn").onclick=()=>openConsent(false);
+$("#essayBtn").onclick=async()=>{if(await hasConsent())openEssayPick();else openConsent(false)};
+function fromHash(){const m=location.hash.match(/^#booth-([A-Za-z0-9-]+)$/);if(m&&booths.some(b=>b.id===m[1]))openBooth(m[1])}
+window.addEventListener("hashchange",fromHash);
+
+/* ---------- live data ---------- */
+render();fromHash();
+const status=t=>$("#status").textContent=t;
+status(SNAP.savedAt?`저장된 전시본(${SNAP.savedAt})을 보여 주고 있습니다.`:"저장된 전시본을 보여 주고 있습니다.");
+(async()=>{
+  const {u,d,a}=await window.BFX.init();assets=a;me.owner=u.owner;me.editor=u.editor;me.id=u.id;
+  if(!d){status("전시 데이터베이스를 준비하는 중이에요. 지금은 저장된 전시본을 보여 주고 있어요.");return}
+  db=d;const t=setTimeout(()=>status("전시 정보에 연결하지 못해 저장된 전시본을 보여 주고 있습니다."),10000);
+  db.collection("booths").onSnapshot(async s=>{
+    if(s.metadata.fromCache&&s.empty)return;
+    if(!s.metadata.fromCache){clearTimeout(t);live=true}
+    const list=s.docs.filter(x=>x.exists).map(x=>Object.assign({id:x.id},x.data()));
+    await Promise.all(list.map(async b=>{if(media[b.id]&&media[b.id]._v===b.updatedAt+"/"+(b.pamphletAt||0))return;try{const m=await db.collection(`booths/${b.id}/media`).get();const o={_v:b.updatedAt+"/"+(b.pamphletAt||0)};m.docs.forEach(x=>{if(x.exists){const v=x.data();o[x.id]=x.id==="pamphlet"?v:v.src}});media[b.id]=o}catch{}}));
+    booths=list;render();
+    if(live){
+      const mine=me.id&&booths.some(b=>b.id===me.id);
+      $("#role").textContent=me.owner?"운영자(교수) 모드":me.editor?"참가자 모드":"관람 모드";$("#role").classList.toggle("on",me.owner||me.editor);
+      $("#addBtn").hidden=!me.owner;$("#gradeBtn").hidden=!me.owner;$("#myBtn").hidden=me.owner||!me.editor||!me.id;$("#consBtn").hidden=me.owner||!me.editor||!me.id;$("#essayBtn").hidden=me.owner||!me.editor||!me.id;$("#myBtn").textContent=mine?"내 부스 수정":"내 부스 만들기";
+      status("실시간 전시 중 · 새 부스는 30초 안에 반영됩니다.");
+      if(!dlg.open){if(location.hash==="#teacher"&&me.owner)openGrades();else fromHash()}
+    }
+  },()=>{clearTimeout(t);status("전시 정보 연결이 끊겨 마지막으로 받은 내용을 보여 주고 있습니다.")});
+})();
+}
+</script>
 </body>
 </html>
